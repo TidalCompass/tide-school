@@ -178,9 +178,11 @@ nav a:hover{border-color:var(--ink)}
 <style>
 .thanks{background:#fff}
 .wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
-.wall li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:84px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font-size:clamp(16px,1.6vw,19px);font-weight:800;letter-spacing:-.015em;line-height:1.15;color:var(--swell);text-wrap:balance}
+.wall li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:104px;background:#fff;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font-size:clamp(16px,1.6vw,19px);font-weight:800;letter-spacing:-.015em;line-height:1.15;color:var(--swell);text-wrap:balance}
+.wall li.logo{padding:16px 18px}
+.wall img{display:block;max-width:100%;max-height:60px;width:auto;height:auto;object-fit:contain}
 @media (max-width:900px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:600px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall li{min-height:72px;font-size:15px}}
+@media (max-width:600px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall li{min-height:84px;font-size:15px}.wall img{max-height:48px}}
 </style>
 <section class="band thanks" aria-labelledby="h-thanks">
   <div class="w">
@@ -455,7 +457,7 @@ form .btn{width:100%;margin-top:14px}
     </div>
     <div class="light" style="display:grid;gap:12px;margin-top:44px">
       <h3>Sea Sense is supported by</h3>
-      <div class="chips" id="chips2"></div>
+      <ul class="wall" id="wall2"></ul>
     </div>
   </div>
 </section>
@@ -532,9 +534,10 @@ footer a{color:#fff}
   $("ticks").innerHTML = TICKS.map(([b, t]) => `<li>${arrow}<span><b>${b}</b> ${t}</span></li>`).join("");
 
   // Sponsors with funding confirmed or schools delivered, from the SCHOOLS BOOKING SYSTEM sheet (24 Dec 2026). Names as text, in Tide School colours, until each sponsor sends its logo.
-  const SPONSORS = ["Barratt Homes", "Cinque Ports", "Crest Nicholson", "Cunard", "Denholm Group", "Gleeson Homes", "Ilfracombe Harbour", "Lovell", "Moray Coastal Community Fund", "Newhaven Port", "NorthStandard", "OMV New Zealand", "P&O Cruises", "Peel Ports", "Pentland Ferries", "Places for People", "Port of Blyth", "Port of Tyne", "Redrow", "Stroupster Wind Farm Community Fund", "The Bristol Port Company", "TT Club", "Wales & West Housing"];
-  $("wall").innerHTML = SPONSORS.map(n => `<li>${esc(n)}</li>`).join("");
-  $("chips2").innerHTML = SPONSORS.map(n => `<span class="chip">${esc(n)}</span>`).join("");
+  const SPONSORS = [["Barratt Homes","barratt"],["Cinque Ports"],["Crest Nicholson","crest-nicholson"],["Cunard","cunard"],["Denholm Group","denholm"],["Gleeson Homes","gleeson"],["Ilfracombe Harbour"],["Lovell","lovell"],["Moray Coastal Community Fund"],["Newhaven Port","newhaven-port"],["NorthStandard","northstandard"],["OMV New Zealand","omv"],["P&O Cruises","po-cruises"],["Peel Ports","peel-ports"],["Pentland Ferries","pentland-ferries"],["Places for People","places-for-people"],["Port of Blyth","port-of-blyth"],["Port of Tyne","port-of-tyne"],["Redrow","redrow"],["Stroupster Wind Farm Community Fund"],["The Bristol Port Company","bristol-port"],["TT Club","tt-club"],["Wales & West Housing","wales-west-housing"]];
+  const tile = ([n, f]) => f ? `<li class="logo"><img src="logos/${f}.png" alt="${esc(n)}" loading="lazy"></li>` : `<li>${esc(n)}</li>`;
+  $("wall").innerHTML = SPONSORS.map(tile).join("");
+  $("wall2").innerHTML = SPONSORS.map(tile).join("");
 
   // Pages on the hash: #home, #school, #sponsor (and the two form anchors).
   const pages = document.querySelectorAll("[data-page]"), navs = document.querySelectorAll("[data-nav]");
