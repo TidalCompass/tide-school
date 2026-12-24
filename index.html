@@ -248,8 +248,8 @@ nav a:hover{border-color:var(--ink)}
 <section class="ph" aria-labelledby="h-school">
   <div class="w">
     <span class="tag">I'm a school</span>
-    <h1 id="h-school">A free Sea Sense morning for your school</h1>
-    <p class="sub">A professional local watersports coach comes to you. Everything happens in your hall: no water, no kit, no trip forms. Sponsors pay for it, so there's nothing for the school to pay.</p>
+    <h1 id="h-school">Sign up for a free 1-year sea safety programme</h1>
+    <p class="sub">Every family gets a free digital Book of Tides and a year of the 3D Beach Forecast app. A professional local watersports coach comes in for a Sea Sense Day in your school hall. Then Holiday Packs keep children safe at the beach all year. Local sponsors pay for it all, so it's free for your school.</p>
     <div><a class="btn b-gold" href="#school-enquire">Sign up a school<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
   </div>
   <svg class="sea" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#1C5A93" d="M0 24q50-24 100 0t100 0 100 0 100 0v66H0z"/><path fill="#3D93C4" d="M0 48q40-18 80 0t80 0 80 0 80 0 80 0v42H0z"/><path fill="#FFD700" d="M0 70q50-14 100 0t100 0 100 0 100 0v20H0z"/></svg>
@@ -257,11 +257,11 @@ nav a:hover{border-color:var(--ink)}
 
 <section class="band" aria-labelledby="h-get" style="padding-top:clamp(28px,4vw,48px)">
   <div class="w">
-    <div class="head"><h2 id="h-get">What your school receives</h2></div>
+    <div class="head"><h2 id="h-get">What your school gets</h2></div>
     <div class="cards">
-      <div class="card"><small>On the day</small><h3>Assembly and workshops</h3><p>An all-school assembly, followed by hands-on workshops for three groups of 60 pupils, led by a coach who knows your stretch of coast.</p></div>
-      <div class="card"><small>For every family</small><h3>Book of Tides and the app</h3><p>A free digital Book of Tides, and a year of the full 3D Beach Forecast iPhone app.</p></div>
-      <div class="card"><small>Before the holidays</small><h3>Holiday Packs</h3><p>Packs for every family ahead of the school holidays, with Sea Hero missions like wildlife surveys and litter-picks, so children remember what they learned when they head to the beach.</p></div>
+      <div class="card"><small>Before the day</small><h3>Book of Tides and 3D Beach Forecast</h3><p>A free digital Book of Tides for every family, and a year of the full 3D Beach Forecast iPhone app, so children can check the sea before they go.</p></div>
+      <div class="card"><small>On the day</small><h3>The Sea Sense Day</h3><p>A professional local watersports coach comes in for the morning: an all-school assembly, then hands-on workshops in your hall. No water, no kit, no trip forms.</p></div>
+      <div class="card"><small>After the day</small><h3>Holiday Packs</h3><p>Packs for every family ahead of the school holidays, with Sea Hero missions like wildlife surveys and litter-picks, so children remember what they learned when they head to the beach.</p></div>
     </div>
   </div>
 </section>
@@ -273,6 +273,8 @@ nav a:hover{border-color:var(--ink)}
 .plan div:first-child{border-top:0}
 .plan small{font-size:14px;font-weight:700;color:var(--accent);padding-top:3px}
 .plan p{font-size:16px;color:var(--ink2)}.plan b{display:block;color:var(--ink);font-size:18px}
+.groups{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}.groups i{font-style:normal;font-size:14px;font-weight:700;padding:5px 12px;border-radius:14px;background:var(--mist);color:var(--swell)}
+@media (max-width:440px){.groups{grid-column:1}}
 @media (max-width:860px){.morning .w{grid-template-columns:1fr}}
 @media (max-width:440px){.plan div{grid-template-columns:1fr;gap:2px}}
 </style>
@@ -284,9 +286,7 @@ nav a:hover{border-color:var(--ink)}
     </div>
     <div class="plan">
       <div><small>First thing</small><p><b>All-school assembly</b>Pupils become a human tide, and everyone learns the core safety messages.</p></div>
-      <div><small>Workshop 1</small><p><b>The tide and the moon</b>Why some tides are bigger than others, and when to take extra care.</p></div>
-      <div><small>Workshop 2</small><p><b>Winds</b>Onshore and offshore winds, and why calm-looking days can carry you out.</p></div>
-      <div><small>Workshop 3</small><p><b>Waves and rips</b>How to spot a rip current, and what to do if you're caught: stay calm, float, call for help.</p></div>
+      <div><small>Then</small><p><b>The Sea Sense workshop, three times</b>The same hands-on workshop runs three times, for groups of up to 60 pupils. It covers the tide and the moon, onshore and offshore winds, and waves and rips: how to spot a rip current, and what to do if you're caught.</p><span class="groups"><i>Group 1</i><i>Group 2</i><i>Group 3</i></span></div>
     </div>
   </div>
 </section>
@@ -307,24 +307,31 @@ nav a:hover{border-color:var(--ink)}
 @media (max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
 @media (max-width:440px){.flow{grid-template-columns:1fr}}
 </style>
-<section class="band" aria-labelledby="h-book">
+<section class="band" aria-labelledby="h-sq">
+  <div class="w">
+    <h2 id="h-sq">What other schools say</h2>
+    <p class="pct"><b>95%</b>of school staff rated Sea Sense excellent, and said it made pupils safer at the beach.</p>
+    <div class="quotes" id="quotes2"></div>
+  </div>
+</section>
+
+<section class="band white" aria-labelledby="h-book">
   <div class="w">
     <div class="head"><h2 id="h-book">How to book</h2></div>
     <div class="flow">
       <div><small>Step 1</small><h3>Sign up</h3><p>Anyone can register a school: staff, parents, even pupils.</p></div>
       <div><small>Step 2</small><h3>We find funding</h3><p>We match your school with a local sponsor. Places go first come, first served, starting with coastal schools in areas of greatest need.</p></div>
-      <div><small>Step 3</small><h3>Pick a date</h3><p>We confirm the date, your coach and the plan for the morning.</p></div>
+      <div><small>Step 3</small><h3>Pick a date</h3><p>We confirm the date, your coach and the plan for your Sea Sense Day.</p></div>
       <div><small>Step 4</small><h3>Feedback</h3><p>A short form afterwards helps us report back to your sponsor.</p></div>
     </div>
     <div class="two" style="margin-top:clamp(52px,7vw,88px)">
       <h2>Questions schools ask</h2>
       <div class="faq">
-        <details open><summary>Does it cost the school anything?</summary><p>No. The Sea Sense morning, the Book of Tides, the Holiday Packs and the app are all paid for by a local sponsor.</p></details>
+        <details open><summary>Does it cost the school anything?</summary><p>No. The Sea Sense Day, the Book of Tides, the Holiday Packs and the app are all paid for by a local sponsor.</p></details>
         <details><summary>Do pupils go in the water?</summary><p>No. Sea Sense happens entirely in school, in your hall. There's no water, travel or equipment.</p></details>
         <details><summary>Which year groups is it for?</summary><p>Ages 8 to 18. Most primary schools choose Years 4 to 6 for the workshops; the assembly works for the whole school.</p></details>
         <details><summary>What do we need to provide?</summary><p>A hall, time in the timetable for the morning and one member of staff to coordinate the day.</p></details>
         <details><summary>Who are the coaches?</summary><p>Professional local watersports coaches, trained to deliver Sea Sense. We send your coach's details and safeguarding information with your booking confirmation.</p></details>
-        <details><summary>Does signing up commit us to anything?</summary><p>No. It registers interest. Every sign-up also helps show sponsors how many schools want Sea Sense.</p></details>
       </div>
     </div>
   </div>
@@ -522,6 +529,15 @@ footer a{color:#fff}
     ["The workshop was engaging and practical and got the key message across in an easy to follow and informative way.", "Year 6 teacher"],
     ["Gave children valuable knowledge they need to keep safe.", "Year 6 teacher"]
   ];
+  const QUOTES2 = [
+    ["This was an amazing, interactive session which is so useful for our children living so close to the sea.", "Teacher and Science Lead"],
+    ["The assembly and session was really appropriate for our children; they listened and learned well.", "Headteacher"],
+    ["It was a fantastic and engaging workshop which the kids really enjoyed and we all learnt something!", "Teaching assistant"],
+    ["The children were all engaged in the learning and it was explained and delivered in a child friendly manner.", "Assistant Headteacher"],
+    ["Children responded well, enjoyed the activities and learned from the information.", "Year 5 teacher"],
+    ["It was a very educational, worthwhile and fun session.", "Teacher"]
+  ];
+  $("quotes2").innerHTML = QUOTES2.map(([q, who]) => `<figure><blockquote>“${esc(q)}”</blockquote><figcaption>${esc(who)}</figcaption></figure>`).join("");
   $("quotes").innerHTML = QUOTES.map(([q, who]) => `<figure><blockquote>“${esc(q)}”</blockquote><figcaption>${esc(who)}</figcaption></figure>`).join("");
 
   const TICKS = [
