@@ -480,7 +480,7 @@ form .btn{width:100%;margin-top:14px}
       <h2 id="h-pform">Book a 15-minute call</h2>
       <p class="sub">Tell us where you'd like to make a difference, and we'll come back with schools and dates.</p>
       <p>Or email us:</p>
-      <div><span class="addr"><span>sponsorship@tide-school.org</span><button class="cp" type="button" data-copy="sponsorship@tide-school.org">Copy</button></span></div>
+      <div><span class="addr"><span>admin@tide-school.org</span><button class="cp" type="button" data-copy="admin@tide-school.org">Copy</button></span></div>
     </div>
     <form id="form-sponsor" novalidate>
       <div class="pair">
@@ -513,7 +513,7 @@ footer a{color:#fff}
 <footer>
   <div class="w">
     <div class="fb"><img src="logo.png" alt="" width="44" height="44"><p><b style="color:#fff">Tide School</b><br>Sea Sense is Tide School's international water-safety programme for schools.</p></div>
-    <div><h4>Contact</h4><p>General and schools: admin@tide-school.org<br>Sponsorship: sponsorship@tide-school.org</p></div>
+    <div><h4>Contact</h4><p>admin@tide-school.org<br>For schools, sponsors and everything else</p></div>
     <div><h4>Follow</h4><p><a href="https://www.instagram.com/tide._school/" target="_blank" rel="noopener">Instagram @tide._school</a></p></div>
     <p class="legal">© 2026 Tide School CIC · www.tide-school.org</p>
   </div>
@@ -634,7 +634,7 @@ footer a{color:#fff}
     if (!LIVE) { m.innerHTML = `<span class="done">Thank you, ${esc(v("p-name"))}. In this preview nothing has been sent; on the live site we'd reply within two working days to arrange a call.</span>`; return; }
     // No sponsor form backend yet: hand the visitor a ready-written email to send.
     const text = `Hello Tide School,\n\nI'd like to talk about sponsoring Sea Sense.\n\nOrganisation: ${v("p-org")}\nName: ${v("p-name")}\nEmail: ${v("p-email")}\nCountry: ${$("p-country").value}\nArea: ${v("p-area")}\nSchools: ${$("p-schools").value}\n\n${v("p-notes")}`;
-    m.innerHTML = `<span class="done"><b>Thank you, ${esc(v("p-name"))}.</b> Please send this to <b>sponsorship@tide-school.org</b> and we'll reply within two working days to arrange a call.<br><a href="mailto:sponsorship@tide-school.org?subject=${encodeURIComponent("Sponsoring Sea Sense")}&body=${encodeURIComponent(text)}">Open it in your email app</a></span>`;
+    m.innerHTML = `<span class="done"><b>Thank you, ${esc(v("p-name"))}.</b> Please send this to <b>admin@tide-school.org</b> and we'll reply within two working days to arrange a call.<br><a href="mailto:admin@tide-school.org?subject=${encodeURIComponent("Sponsoring Sea Sense")}&body=${encodeURIComponent(text)}">Open it in your email app</a></span>`;
   });
 }
 </script>
