@@ -118,62 +118,33 @@ nav a:hover{border-color:var(--ink)}
   </div>
 </section>
 
-<style>
-.forces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.force{border-radius:16px;padding:18px 16px 20px;display:grid;gap:10px;align-content:start}
-.force svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.force p{font-size:15px;line-height:1.4}
-.f-tide{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
-.f-stream{background:var(--stream)}
-.f-wind{background:var(--ground);box-shadow:inset 0 0 0 2px var(--ink)}
-.f-wave{background:var(--swell);color:#fff}
-.f-rip{background:var(--rip);color:#fff}
-@media (max-width:980px){.forces{grid-template-columns:repeat(2,minmax(0,1fr))}.f-rip{grid-column:1/-1}}
-@media (max-width:440px){.forces{grid-template-columns:1fr}}
-</style>
-<section class="band white" aria-labelledby="h-learn">
-  <div class="w">
-    <div class="head">
-      <h2 id="h-learn">What children learn</h2>
-      <p class="sub">The same five things the 3D Beach Forecast draws on every beach, explained so a nine-year-old can spot them from the sand.</p>
-    </div>
-    <div class="forces">
-      <div class="force f-tide"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 26c6 0 7-12 14-12s9 14 17 14"/><path d="M3 34h34"/></svg><h3>Tides</h3><p>The tide is a wave that travels along the coast. Know when it's coming in, so you don't get cut off.</p></div>
-      <div class="force f-stream"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14h26M24 8l7 6-7 6M4 28h18M16 22l7 6-7 6"/></svg><h3>Tidal streams</h3><p>Water flowing along the shore. Bigger tides bring stronger streams, so take extra care.</p></div>
-      <div class="force f-wind"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14h22a5 5 0 1 0-5-5M4 22h28a5 5 0 1 1-5 5M4 30h12"/></svg><h3>Winds</h3><p>Which winds blow to the beach and which blow out to sea. Offshore wind can carry a paddleboard away, even when it looks calm.</p></div>
-      <div class="force f-wave"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 30c6 0 8-16 16-16 6 0 7 7 2 8 6 1 10 8 16 8"/></svg><h3>Waves</h3><p>How waves form and break, and how they bring water in towards the beach.</p></div>
-      <div class="force f-rip"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34c0-9 10-9 10-18M32 34c0-9-10-9-10-18M20 32V5M15 10l5-5 5 5"/></svg><h3>Rip currents</h3><p>Rips carry water back out to sea. If you can spot a rip, you can stay out of it.</p></div>
-    </div>
-  </div>
-</section>
 
 <style>
 .how .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
 .vid{display:block;width:100%;height:auto;max-width:100%;border-radius:16px;background:var(--swell)}
 .how .copy{display:grid;gap:14px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
 .step{background:#FFFFFFB3;border:1.5px solid var(--line);border-radius:16px;padding:16px 16px 18px;display:grid;gap:6px;align-content:start}
 .step small{font-size:14px;font-weight:700;color:var(--accent)}
 .step p{font-size:15px;color:var(--ink2);line-height:1.4}
-@media (max-width:860px){.how .top{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:440px){.steps{grid-template-columns:1fr}}
+@media (max-width:860px){.how .top{grid-template-columns:1fr}}
+@media (max-width:640px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="band mist how" aria-labelledby="h-how">
   <div class="w top">
     <video class="vid" src="workshop.mp4" poster="workshop.jpg" width="900" height="720" muted loop playsinline preload="none" tabindex="0" aria-label="Animation of four demonstrations, with captions: the tide wave, the moon and bigger tides, onshore and offshore winds, and waves and rip currents. Tap to pause or play."></video>
     <div class="copy">
       <h2 id="h-how">How it works</h2>
-      <p>Our team of professional watersports coaches go into schools and teach the essentials of tides, waves, winds and currents.</p>
-      <p>The sessions are fun and practical, and take place in the school hall. It's all visual, so children learn through movement: the whole class becomes the tide.</p>
+      <p>Sea Sense gives every child at a school the knowledge to read the sea and stay safe, and carries it home to their families.</p>
+      <p>A professional local watersports coach comes in for a Sea Sense Day. The sessions are fun and practical, and take place in the school hall. It's all visual, so children learn through movement: the whole class becomes the tide.</p>
       <p><b>This is knowledge that stays for life.</b></p>
     </div>
   </div>
   <div class="w">
     <div class="steps">
-      <div class="step"><small>Before the day</small><h3>Book of Tides</h3><p>Every family gets a free digital Book of Tides.</p></div>
-      <div class="step"><small>Sea Sense morning</small><h3>Coach visit</h3><p>An all-school assembly, then workshops for three groups of 60 pupils.</p></div>
-      <div class="step"><small>Every month</small><h3>Sea Sense Packs</h3><p>Twelve packs with Sea Hero activities: wildlife surveys, litter-picks and more.</p></div>
-      <div class="step"><small>All year</small><h3>3D Beach Forecast</h3><p>Families get a year of the full iPhone app, to check the sea before they go.</p></div>
+      <div class="step"><small>For every family</small><h3>Book of Tides and 3D Beach Forecast</h3><p>A free digital Book of Tides, and a year of the 3D Beach Forecast app by Tidal Compass, to check the sea before they go.</p></div>
+      <div class="step"><small>In school</small><h3>The Sea Sense Day</h3><p>An all-school assembly, then hands-on workshops for three groups of 60 pupils, led by a coach who knows the local coast.</p></div>
+      <div class="step"><small>Before the holidays</small><h3>Holiday Packs</h3><p>Packs for every family ahead of the school holidays, keeping children safe when they're at the beach.</p></div>
     </div>
   </div>
 </section>
@@ -205,6 +176,23 @@ nav a:hover{border-color:var(--ink)}
 </section>
 
 <style>
+.thanks{background:#fff}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.wall li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:84px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font-size:clamp(16px,1.6vw,19px);font-weight:800;letter-spacing:-.015em;line-height:1.15;color:var(--swell);text-wrap:balance}
+@media (max-width:900px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall li{min-height:72px;font-size:15px}}
+</style>
+<section class="band thanks" aria-labelledby="h-thanks">
+  <div class="w">
+    <div class="head">
+      <h2 id="h-thanks">Thank you to our sponsors</h2>
+      <p class="sub">These organisations fund Sea Sense in schools near them, so every school takes part for free.</p>
+    </div>
+    <ul class="wall" id="wall"></ul>
+  </div>
+</section>
+
+<style>
 .founder .w{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
 .founder img{width:100%;height:auto;max-width:100%;border-radius:16px;display:block}
 .founder .copy{display:grid;gap:14px;max-width:62ch}
@@ -221,8 +209,6 @@ nav a:hover{border-color:var(--ink)}
       <h2 id="h-founder">Created by William Thomson FRGS</h2>
       <p>William is Head of <b>Tide School</b> and the author of the bestselling <b>The Book of Tides</b>, dubbed "The Prince of Tides" by The Telegraph. He's an experienced watersports professional: a swimmer, sailor, surfer, paddleboarder, wakeboarder and rescue diver.</p>
       <p>He designed Sea Sense so that every child growing up near the water learns what most adults were never taught. He also designed the <b>3D Beach Forecast</b> app, which brings the tide, tidal streams, wind and swell together in one view of your beach.</p>
-      <p style="margin-top:6px;font-size:15px;font-weight:700;color:var(--stream)">Sea Sense is supported by</p>
-      <div class="chips"><span class="chip">P&amp;O Cruises</span><span class="chip">Cunard</span><span class="chip">Gleeson Homes</span></div>
     </div>
   </div>
 </section>
@@ -469,7 +455,7 @@ form .btn{width:100%;margin-top:14px}
     </div>
     <div class="light" style="display:grid;gap:12px;margin-top:44px">
       <h3>Sea Sense is supported by</h3>
-      <div class="chips"><span class="chip">P&amp;O Cruises</span><span class="chip">Cunard</span><span class="chip">Gleeson Homes</span></div>
+      <div class="chips" id="chips2"></div>
     </div>
   </div>
 </section>
@@ -544,6 +530,11 @@ footer a{color:#fff}
     ["No admin for you.", "We handle booking, coaches, delivery, materials and reporting."]
   ];
   $("ticks").innerHTML = TICKS.map(([b, t]) => `<li>${arrow}<span><b>${b}</b> ${t}</span></li>`).join("");
+
+  // Sponsors with funding confirmed or schools delivered, from the SCHOOLS BOOKING SYSTEM sheet (24 Dec 2026). Names as text, in Tide School colours, until each sponsor sends its logo.
+  const SPONSORS = ["Barratt Homes", "Cinque Ports", "Crest Nicholson", "Cunard", "Denholm Group", "Gleeson Homes", "Ilfracombe Harbour", "Lovell", "Moray Coastal Community Fund", "NorthStandard", "OMV New Zealand", "P&O Cruises", "Peel Ports", "Pentland Ferries", "Places for People", "Port of Blyth", "Port of Tyne", "Redrow", "Stroupster Wind Farm Community Fund", "The Bristol Port Company", "TT Club", "Wales & West Housing"];
+  $("wall").innerHTML = SPONSORS.map(n => `<li>${esc(n)}</li>`).join("");
+  $("chips2").innerHTML = SPONSORS.map(n => `<span class="chip">${esc(n)}</span>`).join("");
 
   // Pages on the hash: #home, #school, #sponsor (and the two form anchors).
   const pages = document.querySelectorAll("[data-page]"), navs = document.querySelectorAll("[data-nav]");
