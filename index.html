@@ -167,7 +167,7 @@ nav a:hover{border-color:var(--ink)}
     <div class="head"><h2 id="h-media">As featured by</h2></div>
     <!-- Typeset names for now. Swap in official logo files once each outlet's permission or press-kit asset is in hand. -->
     <div class="media" role="list">
-      <span role="listitem">BBC</span><span role="listitem">ITV</span><span role="listitem" class="tel">The Telegraph</span><span role="listitem">Travel and Tour World</span><span role="listitem">CruiseMapper</span>
+      <span role="listitem">BBC</span><span role="listitem">ITV</span>
     </div>
     <h2 id="h-say" style="margin-top:clamp(44px,6vw,72px)">What schools say</h2>
     <p class="pct"><b>95%</b>of school staff rated Sea Sense excellent, and said it made pupils safer at the beach.</p>
@@ -180,7 +180,7 @@ nav a:hover{border-color:var(--ink)}
 .wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
 .wall li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:104px;background:#fff;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;font-size:clamp(16px,1.6vw,19px);font-weight:800;letter-spacing:-.015em;line-height:1.15;color:var(--swell);text-wrap:balance}
 .wall li.logo{padding:16px 18px}
-.wall img{display:block;max-width:100%;max-height:60px;width:auto;height:auto;object-fit:contain}
+.wall img{display:block;max-width:100%;max-height:60px;width:auto;height:auto;object-fit:contain}.wall img.tall{max-height:84px}
 @media (max-width:900px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall li{min-height:84px;font-size:15px}.wall img{max-height:48px}}
 </style>
@@ -550,8 +550,8 @@ footer a{color:#fff}
   $("ticks").innerHTML = TICKS.map(([b, t]) => `<li>${arrow}<span><b>${b}</b> ${t}</span></li>`).join("");
 
   // Sponsors with funding confirmed or schools delivered, from the SCHOOLS BOOKING SYSTEM sheet (24 Dec 2026). Names as text, in Tide School colours, until each sponsor sends its logo.
-  const SPONSORS = [["Barratt Homes","barratt"],["Cinque Ports"],["Crest Nicholson","crest-nicholson"],["Cunard","cunard"],["Denholm Group","denholm"],["Gleeson Homes","gleeson"],["Ilfracombe Harbour"],["Lovell","lovell"],["Moray Coastal Community Fund"],["Newhaven Port","newhaven-port"],["NorthStandard","northstandard"],["OMV New Zealand","omv"],["P&O Cruises","po-cruises"],["Peel Ports","peel-ports"],["Pentland Ferries","pentland-ferries"],["Places for People","places-for-people"],["Port of Blyth","port-of-blyth"],["Port of Tyne","port-of-tyne"],["Redrow","redrow"],["Stroupster Wind Farm Community Fund"],["The Bristol Port Company","bristol-port"],["TT Club","tt-club"],["Wales & West Housing","wales-west-housing"]];
-  const tile = ([n, f]) => f ? `<li class="logo"><img src="logos/${f}.png" alt="${esc(n)}" loading="lazy"></li>` : `<li>${esc(n)}</li>`;
+  const SPONSORS = [["Barratt Homes","barratt"],["Crest Nicholson","crest-nicholson"],["Cunard","cunard"],["Denholm Group","denholm"],["Gleeson Homes","gleeson"],["Ilfracombe Harbour"],["Lovell","lovell"],["Moray Coastal Community Fund"],["Newhaven Port","newhaven-port"],["NorthStandard","northstandard"],["OMV New Zealand","omv"],["P&O Cruises","po-cruises"],["Peel Ports","peel-ports"],["Pentland Ferries","pentland-ferries"],["Places for People","places-for-people"],["Port of Blyth","port-of-blyth"],["Port of Tyne","port-of-tyne"],["Redrow","redrow"],["Royal Cinque Ports Golf Club","royal-cinque-ports",1],["The Bristol Port Company","bristol-port"],["TT Club","tt-club"],["Wales & West Housing","wales-west-housing"]];
+  const tile = ([n, f, tall]) => f ? `<li class="logo"><img src="logos/${f}.png" alt="${esc(n)}" loading="lazy"${tall ? ' class="tall"' : ""}></li>` : `<li>${esc(n)}</li>`;
   $("wall").innerHTML = SPONSORS.map(tile).join("");
   $("wall2").innerHTML = SPONSORS.map(tile).join("");
 
