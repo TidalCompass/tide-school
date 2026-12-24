@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tide School Website</title>
+<meta name="claude:search" content="Website for Tide School's Sea Sense water-safety programme for schools, with a homepage and separate sections for schools and sponsors. Visitors read how the programme works, see teacher feedback, and register a school or ask about sponsoring. Gold-yellow and navy design with a lifebuoy logo, wave dividers and a workshop animation.">
+<style>
+/* Design system taken from the Tidal Compass 3D Beach Forecast app: gold ground, navy ink, swell-navy bands, stream-blue panels, system type. One deliberate light look in every theme. */
+:root{--ground:#FFD700;--ink:#20243F;--ink2:#20243FD9;--accent:#12459C;--swell:#0C285A;--stream:#9FE4FF;--mist:#E4F6FF;--rip:#C0392B;--card:#FFFFFF59;--line:#20243F22;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground);scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--ground)}
+h1,h2,h3{margin:0;line-height:1.06;letter-spacing:-.025em;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(28px,4.4vw,44px)}h3{font-size:20px;letter-spacing:-.01em;font-weight:700}
+p{margin:0}a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(52px,8vw,96px)}
+.navy{background:var(--swell);color:#fff}.mist{background:var(--mist)}.white{background:#fff}
+.sub{font-size:clamp(18px,2vw,21px);max-width:60ch;color:var(--ink2)}.navy .sub,.hero .sub,.ph .sub{color:#FFFFFFD9}
+.head{display:grid;gap:14px;margin-bottom:36px;max-width:780px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.navy :focus-visible{outline-color:var(--stream)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+[data-page]{display:none}[data-page].on{display:block}
+</style>
+<link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+
+<style>
+.note{background:var(--ink);color:var(--ground);font-size:14px;font-weight:600;text-align:center}.note .w{padding-block:9px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ground);border-bottom:1.5px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:48px;height:48px;border-radius:50%;display:block}
+.brand b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.brand span{display:block;font-size:14px;color:var(--ink2)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #20243F33;background:var(--card);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
+nav a[aria-current="page"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+nav a:hover{border-color:var(--ink)}
+@media (max-width:560px){nav{width:100%}nav a{flex:1;justify-content:center;padding:0 10px;font-size:15px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;border:0;font:inherit;font-size:18px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.b-ink{background:var(--ink);color:var(--ground)}.b-gold{background:var(--ground);color:var(--swell)}.b-line{border:2px solid #fff;color:#fff;background:transparent}
+.sea{display:block;width:100%;height:clamp(44px,6vw,72px);margin-top:-1px}
+</style>
+
+<div class="note" role="note"><div class="w" id="note">Preview of tide-school.org. Forms and email addresses go live once the domain and mailboxes are set up.</div></div>
+
+<header>
+  <div class="w">
+    <a class="brand" href="#home" aria-label="Tide School home"><img src="logo.png" alt="" width="48" height="48"><div><b>Tide School</b><span>The Sea Sense Programme</span></div></a>
+    <nav aria-label="Main">
+      <a href="#school" data-nav="school">I'm a school</a>
+      <a href="#sponsor" data-nav="sponsor">I'm a sponsor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============================ HOME ============================ -->
+<div data-page="home" class="on">
+
+<style>
+.hero{background:var(--swell);color:#fff}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(40px,6vw,80px) clamp(24px,3vw,40px)}
+.hero h1{font-size:clamp(40px,6.6vw,76px);line-height:1.02;letter-spacing:-.035em}
+.hero .sub{margin-top:20px}
+.doors{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ring{justify-self:center;width:min(100%,420px);aspect-ratio:1;max-width:100%;border-radius:50%;background:var(--ground);display:grid;place-items:center;box-shadow:0 0 0 14px #FFFFFF14,0 0 0 30px #FFFFFF0A}
+.ring img{width:100%;height:100%;border-radius:50%;display:block}
+.where{margin-top:22px;font-size:15px;font-weight:600;color:var(--stream)}
+@media (max-width:820px){.hero .w{grid-template-columns:1fr}.ring{width:min(70%,300px);grid-row:1}}
+</style>
+<section class="hero" aria-labelledby="h-home">
+  <div class="w">
+    <div>
+      <h1 id="h-home">Life-saving knowledge of the sea, taught in schools.</h1>
+      <p class="sub">Sea Sense is Tide School's international water-safety programme. Professional local watersports coaches teach children how <b>tides</b>, <b>winds</b>, <b>waves</b> and <b>currents</b> work, so they can read the sea and stay safe. It's free for schools, funded by local sponsors.</p>
+      <div class="doors">
+        <a class="btn b-gold" href="#school">I'm a school<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+        <a class="btn b-line" href="#sponsor">I'm a sponsor<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      </div>
+      <p class="where">Delivering across the UK, and growing in Ireland, Australia and New Zealand.</p>
+    </div>
+    <div class="ring"><img src="logo.png" alt="Tide School lifebuoy logo" width="240" height="240"></div>
+  </div>
+  <svg class="sea" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#1C5A93" d="M0 24q50-24 100 0t100 0 100 0 100 0v66H0z"/><path fill="#3D93C4" d="M0 48q40-18 80 0t80 0 80 0 80 0 80 0v42H0z"/><path fill="#FFD700" d="M0 70q50-14 100 0t100 0 100 0 100 0v20H0z"/></svg>
+</section>
+
+<style>
+.why .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end}
+.fig{font-size:clamp(80px,14vw,150px);font-weight:800;line-height:.9;letter-spacing:-.05em;color:var(--swell);font-variant-numeric:tabular-nums}
+.why .turn{font-size:clamp(20px,2.4vw,26px);font-weight:700;color:var(--accent);margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:4px}
+.stat b{font-size:clamp(32px,4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:15px;color:var(--ink2);line-height:1.35}
+@media (max-width:820px){.why .w{grid-template-columns:1fr}}
+</style>
+<section class="band why" aria-labelledby="h-why" style="padding-top:clamp(28px,4vw,48px)">
+  <div class="w">
+    <div>
+      <h2 id="h-why">Most of us are never taught how the sea works.</h2>
+      <p class="fig" style="margin-top:18px">36,213</p>
+      <p class="sub" style="margin-top:8px">people needed help from RNLI lifeguards on UK beaches in 2025.</p>
+      <p class="turn">Education can help prevent this.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>95%</b><span>of school staff rated Sea Sense excellent</span></div>
+      <div class="stat"><b>1,000</b><span>people reached per school, on average: pupils, families and staff</span></div>
+      <div class="stat"><b>12</b><span>monthly Sea Sense Packs for every school, all year</span></div>
+      <div class="stat"><b>Free</b><span>for every school, funded by local sponsors</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.forces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.force{border-radius:16px;padding:18px 16px 20px;display:grid;gap:10px;align-content:start}
+.force svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.force p{font-size:15px;line-height:1.4}
+.f-tide{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.f-stream{background:var(--stream)}
+.f-wind{background:var(--ground);box-shadow:inset 0 0 0 2px var(--ink)}
+.f-wave{background:var(--swell);color:#fff}
+.f-rip{background:var(--rip);color:#fff}
+@media (max-width:980px){.forces{grid-template-columns:repeat(2,minmax(0,1fr))}.f-rip{grid-column:1/-1}}
+@media (max-width:440px){.forces{grid-template-columns:1fr}}
+</style>
+<section class="band white" aria-labelledby="h-learn">
+  <div class="w">
+    <div class="head">
+      <h2 id="h-learn">What children learn</h2>
+      <p class="sub">The same five things the 3D Beach Forecast draws on every beach, explained so a nine-year-old can spot them from the sand.</p>
+    </div>
+    <div class="forces">
+      <div class="force f-tide"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 26c6 0 7-12 14-12s9 14 17 14"/><path d="M3 34h34"/></svg><h3>Tides</h3><p>The tide is a wave that travels along the coast. Know when it's coming in, so you don't get cut off.</p></div>
+      <div class="force f-stream"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14h26M24 8l7 6-7 6M4 28h18M16 22l7 6-7 6"/></svg><h3>Tidal streams</h3><p>Water flowing along the shore. Bigger tides bring stronger streams, so take extra care.</p></div>
+      <div class="force f-wind"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14h22a5 5 0 1 0-5-5M4 22h28a5 5 0 1 1-5 5M4 30h12"/></svg><h3>Winds</h3><p>Which winds blow to the beach and which blow out to sea. Offshore wind can carry a paddleboard away, even when it looks calm.</p></div>
+      <div class="force f-wave"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 30c6 0 8-16 16-16 6 0 7 7 2 8 6 1 10 8 16 8"/></svg><h3>Waves</h3><p>How waves form and break, and how they bring water in towards the beach.</p></div>
+      <div class="force f-rip"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34c0-9 10-9 10-18M32 34c0-9-10-9-10-18M20 32V5M15 10l5-5 5 5"/></svg><h3>Rip currents</h3><p>Rips carry water back out to sea. If you can spot a rip, you can stay out of it.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.how .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.vid{display:block;width:100%;height:auto;max-width:100%;border-radius:16px;background:var(--swell)}
+.how .copy{display:grid;gap:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.step{background:#FFFFFFB3;border:1.5px solid var(--line);border-radius:16px;padding:16px 16px 18px;display:grid;gap:6px;align-content:start}
+.step small{font-size:14px;font-weight:700;color:var(--accent)}
+.step p{font-size:15px;color:var(--ink2);line-height:1.4}
+@media (max-width:860px){.how .top{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band mist how" aria-labelledby="h-how">
+  <div class="w top">
+    <video class="vid" src="workshop.mp4" poster="workshop.jpg" width="900" height="720" muted loop playsinline preload="none" tabindex="0" aria-label="Animation of four demonstrations, with captions: the tide wave, the moon and bigger tides, onshore and offshore winds, and waves and rip currents. Tap to pause or play."></video>
+    <div class="copy">
+      <h2 id="h-how">How it works</h2>
+      <p>Our team of professional watersports coaches go into schools and teach the essentials of tides, waves, winds and currents.</p>
+      <p>The sessions are fun and practical, and take place in the school hall. It's all visual, so children learn through movement: the whole class becomes the tide.</p>
+      <p><b>This is knowledge that stays for life.</b></p>
+    </div>
+  </div>
+  <div class="w">
+    <div class="steps">
+      <div class="step"><small>Before the day</small><h3>Book of Tides</h3><p>Every family gets a free digital Book of Tides.</p></div>
+      <div class="step"><small>Sea Sense morning</small><h3>Coach visit</h3><p>An all-school assembly, then workshops for three groups of 60 pupils.</p></div>
+      <div class="step"><small>Every month</small><h3>Sea Sense Packs</h3><p>Twelve packs with Sea Hero activities: wildlife surveys, litter-picks and more.</p></div>
+      <div class="step"><small>All year</small><h3>3D Beach Forecast</h3><p>Families get a year of the full iPhone app, to check the sea before they go.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.media{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 44px;padding-block:28px;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.media span{font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.02em;color:var(--swell)}
+.media .tel{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
+.pct{display:flex;align-items:center;gap:18px;margin:44px 0 28px;font-size:clamp(18px,2vw,22px);font-weight:600;line-height:1.3}
+.pct b{flex:none;font-size:clamp(64px,9vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--swell)}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
+.quotes figure{margin:0;padding-left:16px;border-left:4px solid var(--swell)}
+.quotes blockquote{margin:0;font-size:18px;line-height:1.45}
+.quotes figcaption{margin-top:6px;font-size:15px;font-weight:700}
+@media (max-width:860px){.quotes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.quotes{grid-template-columns:1fr}.pct{flex-direction:column;align-items:flex-start;gap:6px}}
+</style>
+<section class="band" aria-labelledby="h-media">
+  <div class="w">
+    <div class="head"><h2 id="h-media">As featured by</h2></div>
+    <!-- Typeset names for now. Swap in official logo files once each outlet's permission or press-kit asset is in hand. -->
+    <div class="media" role="list">
+      <span role="listitem">BBC</span><span role="listitem">ITV</span><span role="listitem" class="tel">The Telegraph</span><span role="listitem">Travel and Tour World</span><span role="listitem">CruiseMapper</span>
+    </div>
+    <h2 id="h-say" style="margin-top:clamp(44px,6vw,72px)">What schools say</h2>
+    <p class="pct"><b>95%</b>of school staff rated Sea Sense excellent, and said it made pupils safer at the beach.</p>
+    <div class="quotes" id="quotes"></div>
+  </div>
+</section>
+
+<style>
+.founder .w{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.founder img{width:100%;height:auto;max-width:100%;border-radius:16px;display:block}
+.founder .copy{display:grid;gap:14px;max-width:62ch}
+.founder .copy p{color:#FFFFFFD9}.founder .copy b{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;border:1.5px solid #FFFFFF40;font-size:15px;font-weight:600}
+.light .chip{border-color:#20243F33;background:var(--card)}
+@media (max-width:720px){.founder .w{grid-template-columns:1fr}.founder img{max-width:280px}}
+</style>
+<section class="band navy founder" aria-labelledby="h-founder">
+  <div class="w">
+    <img src="william.jpg" alt="William Thomson on the beach below white chalk cliffs" width="640" height="800">
+    <div class="copy">
+      <h2 id="h-founder">Created by William Thomson FRGS</h2>
+      <p>William is Head of <b>Tide School</b> and the author of the bestselling <b>The Book of Tides</b>, dubbed "The Prince of Tides" by The Telegraph. He's an experienced watersports professional: a swimmer, sailor, surfer, paddleboarder, wakeboarder and rescue diver.</p>
+      <p>He designed Sea Sense so that every child growing up near the water learns what most adults were never taught. He also designed the <b>3D Beach Forecast</b> app, which brings the tide, tidal streams, wind and swell together in one view of your beach.</p>
+      <p style="margin-top:6px;font-size:15px;font-weight:700;color:var(--stream)">Sea Sense is supported by</p>
+      <div class="chips"><span class="chip">P&amp;O Cruises</span><span class="chip">Cunard</span><span class="chip">Gleeson Homes</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel{border-radius:20px;padding:clamp(24px,4vw,40px);display:grid;gap:16px;align-content:start}
+.p-a{background:var(--card);border:1.5px solid var(--line)}
+.p-b{background:var(--swell);color:#fff}.p-b .sub{color:#FFFFFFD9}
+.panel .btn{justify-self:start}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+</style>
+<section class="band" aria-label="Get involved">
+  <div class="w split">
+    <div class="panel p-a"><h2>Bring Sea Sense to your school</h2><p class="sub">Anyone can sign up a school, and it's free. We find the funding, then a local coach comes in.</p><a class="btn b-ink" href="#school">Information for schools<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    <div class="panel p-b"><h2>Put your name behind safer coasts</h2><p class="sub">Fund a year of Sea Sense in a school near your people. We handle everything else.</p><a class="btn b-gold" href="#sponsor">Information for sponsors<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+</div>
+
+<!-- ============================ SCHOOLS ============================ -->
+<div data-page="school">
+
+<style>
+.ph{background:var(--swell);color:#fff}
+.ph .w{padding-block:clamp(40px,6vw,76px) clamp(20px,3vw,32px);display:grid;gap:18px}
+.ph h1{font-size:clamp(38px,6vw,68px);line-height:1.03;letter-spacing:-.035em;max-width:16ch}
+.tag{justify-self:start;display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:17px;background:var(--ground);color:var(--swell);font-size:15px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start}
+.card small{font-size:14px;font-weight:700;color:var(--accent)}
+.card p{font-size:16px;color:var(--ink2)}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="ph" aria-labelledby="h-school">
+  <div class="w">
+    <span class="tag">I'm a school</span>
+    <h1 id="h-school">A free Sea Sense morning for your school</h1>
+    <p class="sub">A professional local watersports coach comes to you. Everything happens in your hall: no water, no kit, no trip forms. Sponsors pay for it, so there's nothing for the school to pay.</p>
+    <div><a class="btn b-gold" href="#school-enquire">Sign up a school<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+  </div>
+  <svg class="sea" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#1C5A93" d="M0 24q50-24 100 0t100 0 100 0 100 0v66H0z"/><path fill="#3D93C4" d="M0 48q40-18 80 0t80 0 80 0 80 0 80 0v42H0z"/><path fill="#FFD700" d="M0 70q50-14 100 0t100 0 100 0 100 0v20H0z"/></svg>
+</section>
+
+<section class="band" aria-labelledby="h-get" style="padding-top:clamp(28px,4vw,48px)">
+  <div class="w">
+    <div class="head"><h2 id="h-get">What your school receives</h2></div>
+    <div class="cards">
+      <div class="card"><small>On the day</small><h3>Assembly and workshops</h3><p>An all-school assembly, followed by hands-on workshops for three groups of 60 pupils, led by a coach who knows your stretch of coast.</p></div>
+      <div class="card"><small>For every family</small><h3>Book of Tides and the app</h3><p>A free digital Book of Tides, and a year of the full 3D Beach Forecast iPhone app.</p></div>
+      <div class="card"><small>All year</small><h3>12 Sea Sense Packs</h3><p>One a month after your visit, with Sea Hero activities like wildlife surveys and litter-picks that pupils can do with their families.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.morning .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.plan{background:#fff;border-radius:16px;overflow:hidden;border:1.5px solid var(--line)}
+.plan div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 20px;border-top:1.5px solid var(--line)}
+.plan div:first-child{border-top:0}
+.plan small{font-size:14px;font-weight:700;color:var(--accent);padding-top:3px}
+.plan p{font-size:16px;color:var(--ink2)}.plan b{display:block;color:var(--ink);font-size:18px}
+@media (max-width:860px){.morning .w{grid-template-columns:1fr}}
+@media (max-width:440px){.plan div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band mist morning" aria-labelledby="h-morning">
+  <div class="w">
+    <div style="display:grid;gap:14px">
+      <h2 id="h-morning">A typical Sea Sense morning</h2>
+      <p class="sub">We agree the plan with you in advance and fit it to your year groups and numbers. Sea Sense works for ages 8 to 18. Special schools and alternative provision are very welcome.</p>
+    </div>
+    <div class="plan">
+      <div><small>First thing</small><p><b>All-school assembly</b>Pupils become a human tide, and everyone learns the core safety messages.</p></div>
+      <div><small>Workshop 1</small><p><b>The tide and the moon</b>Why some tides are bigger than others, and when to take extra care.</p></div>
+      <div><small>Workshop 2</small><p><b>Winds</b>Onshore and offshore winds, and why calm-looking days can carry you out.</p></div>
+      <div><small>Workshop 3</small><p><b>Waves and rips</b>How to spot a rip current, and what to do if you're caught: stay calm, float, call for help.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.flow div{border-top:4px solid var(--swell);padding-top:14px;display:grid;gap:6px;align-content:start}
+.flow small{font-size:14px;font-weight:700;color:var(--accent)}
+.flow p{font-size:16px;color:var(--ink2)}
+.faq{display:grid;gap:10px}
+.faq details{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:0 20px}
+.faq summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;font-size:18px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;font-weight:600;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding-bottom:18px;color:var(--ink2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media (max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media (max-width:440px){.flow{grid-template-columns:1fr}}
+</style>
+<section class="band" aria-labelledby="h-book">
+  <div class="w">
+    <div class="head"><h2 id="h-book">How to book</h2></div>
+    <div class="flow">
+      <div><small>Step 1</small><h3>Sign up</h3><p>Anyone can register a school: staff, parents, even pupils.</p></div>
+      <div><small>Step 2</small><h3>We find funding</h3><p>We match your school with a local sponsor. Places go first come, first served, starting with coastal schools in areas of greatest need.</p></div>
+      <div><small>Step 3</small><h3>Pick a date</h3><p>We confirm the date, your coach and the plan for the morning.</p></div>
+      <div><small>Step 4</small><h3>Feedback</h3><p>A short form afterwards helps us report back to your sponsor.</p></div>
+    </div>
+    <div class="two" style="margin-top:clamp(52px,7vw,88px)">
+      <h2>Questions schools ask</h2>
+      <div class="faq">
+        <details open><summary>Does it cost the school anything?</summary><p>No. The Sea Sense morning, the Book of Tides, the monthly packs and the app are all paid for by a local sponsor.</p></details>
+        <details><summary>Do pupils go in the water?</summary><p>No. Sea Sense happens entirely in school, in your hall. There's no water, travel or equipment.</p></details>
+        <details><summary>Which year groups is it for?</summary><p>Ages 8 to 18. Most primary schools choose Years 4 to 6 for the workshops; the assembly works for the whole school.</p></details>
+        <details><summary>What do we need to provide?</summary><p>A hall, time in the timetable for the morning and one member of staff to coordinate the day.</p></details>
+        <details><summary>Who are the coaches?</summary><p>Professional local watersports coaches, trained to deliver Sea Sense. We send your coach's details and safeguarding information with your booking confirmation.</p></details>
+        <details><summary>Does signing up commit us to anything?</summary><p>No. It registers interest. Every sign-up also helps show sponsors how many schools want Sea Sense.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.formband .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+.formband .intro{display:grid;gap:14px}
+form{display:grid;gap:6px}
+form label,.lab{font-weight:700;font-size:16px;margin-top:8px}
+form input,form textarea,form select{display:block;width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+form textarea{min-height:96px;resize:vertical}
+.hint{font-size:14px;color:var(--ink2);line-height:1.4}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.who button[aria-pressed="true"]{background:var(--ink);color:var(--ground);font-weight:600}
+form .btn{width:100%;margin-top:14px}
+.msg{font-size:15px;font-weight:600;min-height:1.4em}
+.done{background:#fff;border-radius:12px;padding:14px 16px;font-weight:400}
+.addr{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;background:#fff;border-radius:12px;padding:8px 8px 8px 14px;user-select:all}
+.cp{min-height:36px;padding:0 12px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
+@media (max-width:860px){.formband .w{grid-template-columns:1fr}}
+@media (min-width:600px){.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.pair>div{display:grid;gap:6px}}
+</style>
+<section class="band mist formband" id="school-enquire" aria-labelledby="h-sform">
+  <div class="w">
+    <div class="intro">
+      <h2 id="h-sform">Get booked in</h2>
+      <p class="sub">Anyone can sign up a school, and it's free. We look for the funding, then a local coach comes in for the morning.</p>
+      <p>Or email us:</p>
+      <div><span class="addr"><span>schools@tide-school.org</span><button class="cp" type="button" data-copy="schools@tide-school.org">Copy</button></span></div>
+    </div>
+    <form id="form-school" novalidate>
+      <p class="lab" id="whoL">I'm a</p>
+      <div class="who" role="group" aria-labelledby="whoL" id="who"></div>
+      <label for="s-school">School</label><input id="s-school" maxlength="120" autocomplete="off" autocapitalize="words">
+      <label for="s-town">Town or village</label><input id="s-town" maxlength="80" autocomplete="off" autocapitalize="words">
+      <label for="s-contact">School contact email</label><p class="hint" id="s-hint">A member of staff or the school office, so we can book in the Sea Sense morning. The office email is usually on the school's website.</p><input id="s-contact" type="email" maxlength="200" inputmode="email" autocomplete="off" aria-describedby="s-hint">
+      <label for="s-notes">Additional comments (optional)</label><p class="hint">Please don't include names or personal details.</p><textarea id="s-notes" maxlength="600"></textarea>
+      <button class="btn b-ink" type="submit">Sign up</button>
+      <p class="msg" id="s-msg" role="alert"></p>
+      <p class="hint">This registers interest. It doesn't commit the school to anything.</p>
+    </form>
+  </div>
+</section>
+</div>
+
+<!-- ============================ SPONSORS ============================ -->
+<div data-page="sponsor">
+
+<section class="ph" aria-labelledby="h-sponsor">
+  <div class="w">
+    <span class="tag">I'm a sponsor</span>
+    <h1 id="h-sponsor">Give children in your community knowledge that can save a life</h1>
+    <p class="sub">Sponsoring Sea Sense funds a full year of water-safety education in a school near your people. We book the school, send the coach, deliver the materials and report back. You get a clear, positive story about your connection to the coast.</p>
+    <div><a class="btn b-gold" href="#sponsor-enquire">Book a 15-minute call<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+  </div>
+  <svg class="sea" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#1C5A93" d="M0 24q50-24 100 0t100 0 100 0 100 0v66H0z"/><path fill="#3D93C4" d="M0 48q40-18 80 0t80 0 80 0 80 0 80 0v42H0z"/><path fill="#FFD700" d="M0 70q50-14 100 0t100 0 100 0 100 0v20H0z"/></svg>
+</section>
+
+<section class="band" aria-labelledby="h-funds" style="padding-top:clamp(28px,4vw,48px)">
+  <div class="w">
+    <div class="head"><h2 id="h-funds">What one sponsored school receives</h2></div>
+    <div class="cards">
+      <div class="card"><small>Delivery</small><h3>A Sea Sense morning</h3><p>An all-school assembly and three workshops, led by a professional local watersports coach.</p></div>
+      <div class="card"><small>Your name in every home</small><h3>A Book of Tides with your brand</h3><p>A digital Book of Tides for every family, personalised for your company and the school, plus twelve monthly Sea Sense Packs.</p></div>
+      <div class="card"><small>Reporting</small><h3>An impact report</h3><p>Teacher feedback, photos where the school agrees, and a short report you can share inside and outside your organisation.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.reach .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.bar{display:flex;height:56px;border-radius:12px;overflow:hidden}
+.bar div{display:flex;align-items:center;padding:0 14px;font-weight:800;font-size:18px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:15px;color:#FFFFFFD9}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (max-width:860px){.reach .w{grid-template-columns:1fr}}
+</style>
+<section class="band navy reach" aria-labelledby="h-reach">
+  <div class="w">
+    <div style="display:grid;gap:14px">
+      <h2 id="h-reach">About 1,000 people reached per school</h2>
+      <p class="sub">The morning reaches pupils directly. The Book of Tides, the app and the monthly packs carry the learning home, so families take part all year.</p>
+    </div>
+    <div role="img" aria-label="Average reach per school: 300 students, 600 parents and family members, 100 staff and school community">
+      <div class="bar">
+        <div style="flex:300;background:var(--ground);color:var(--swell)">300</div>
+        <div style="flex:600;background:var(--stream);color:var(--swell)">600</div>
+        <div style="flex:100;background:#3D93C4;color:#fff">100</div>
+      </div>
+      <div class="key"><span><i style="background:var(--ground)"></i>Students</span><span><i style="background:var(--stream)"></i>Parents and families</span><span><i style="background:#3D93C4"></i>Staff and school community</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.price .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+.tagprice{background:#fff;border-radius:20px;padding:clamp(24px,4vw,36px);display:grid;gap:8px}
+.tagprice b{font-size:clamp(64px,9vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--swell);font-variant-numeric:tabular-nums}
+.tagprice span{font-size:18px;font-weight:600}
+.tagprice p{font-size:15px;color:var(--ink2)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ticks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.ticks svg{width:24px;height:24px;margin-top:2px;fill:none;stroke:var(--swell);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:860px){.price .w{grid-template-columns:1fr}}
+</style>
+<section class="band price" aria-labelledby="h-price">
+  <div class="w">
+    <div style="display:grid;gap:18px">
+      <h2 id="h-price">One price per school, per year</h2>
+      <div class="tagprice"><b>£950</b><span>per school, per year</span><p>UK price. Outside the UK, the same in your local currency. Sponsor one school or a whole stretch of coast; multi-school and multi-year partnerships are welcome.</p></div>
+    </div>
+    <div style="display:grid;gap:18px">
+      <h3 style="font-size:24px">Why sponsors choose Sea Sense</h3>
+      <ul class="ticks" id="ticks"></ul>
+      <p class="sub" style="font-size:17px">Every school we have offered Sea Sense to has taken it up. The only limit on how many children we reach is funding.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band white" aria-labelledby="h-steps">
+  <div class="w">
+    <div class="head"><h2 id="h-steps">How sponsorship works</h2></div>
+    <div class="flow">
+      <div><small>Step 1</small><h3>15-minute call</h3><p>We agree the area, the number of schools and the timing.</p></div>
+      <div><small>Step 2</small><h3>Schools sign up</h3><p>We offer places to schools near you, starting with those in greatest need.</p></div>
+      <div><small>Step 3</small><h3>Delivery</h3><p>Coaches deliver each Sea Sense morning; packs follow every month.</p></div>
+      <div><small>Step 4</small><h3>Report back</h3><p>You receive teacher feedback and an impact report, ready to share.</p></div>
+    </div>
+    <div class="light" style="display:grid;gap:12px;margin-top:44px">
+      <h3>Sea Sense is supported by</h3>
+      <div class="chips"><span class="chip">P&amp;O Cruises</span><span class="chip">Cunard</span><span class="chip">Gleeson Homes</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band mist formband" id="sponsor-enquire" aria-labelledby="h-pform">
+  <div class="w">
+    <div class="intro">
+      <h2 id="h-pform">Book a 15-minute call</h2>
+      <p class="sub">Tell us where you'd like to make a difference, and we'll come back with schools and dates.</p>
+      <p>Or email us:</p>
+      <div><span class="addr"><span>sponsors@tide-school.org</span><button class="cp" type="button" data-copy="sponsors@tide-school.org">Copy</button></span></div>
+    </div>
+    <form id="form-sponsor" novalidate>
+      <div class="pair">
+        <div><label for="p-org">Organisation</label><input id="p-org" maxlength="120" autocomplete="organization"></div>
+        <div><label for="p-name">Your name</label><input id="p-name" maxlength="120" autocomplete="name"></div>
+        <div><label for="p-email">Email</label><input id="p-email" type="email" maxlength="200" autocomplete="email" inputmode="email"></div>
+        <div><label for="p-country">Country</label><select id="p-country"><option>United Kingdom</option><option>Ireland</option><option>Australia</option><option>New Zealand</option><option>Somewhere else</option></select></div>
+        <div><label for="p-area">Area you'd like to support</label><input id="p-area" maxlength="120" placeholder="For example, Southampton"></div>
+        <div><label for="p-schools">Number of schools</label><select id="p-schools"><option>1</option><option>2 to 4</option><option>5 to 9</option><option>10 or more</option><option>Not sure yet</option></select></div>
+      </div>
+      <label for="p-notes">Anything else? (optional)</label><textarea id="p-notes" maxlength="800"></textarea>
+      <button class="btn b-ink" type="submit">Request a call</button>
+      <p class="msg" id="p-msg" role="alert"></p>
+    </form>
+  </div>
+</section>
+</div>
+</main>
+
+<style>
+footer{background:var(--swell);color:#FFFFFFD9;font-size:15px}
+footer .w{padding-block:48px calc(36px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
+footer h4{margin:0 0 10px;color:var(--ground);font-size:15px}
+footer .fb{display:flex;gap:12px;align-items:center}
+footer .fb img{width:44px;height:44px;border-radius:50%}
+footer .legal{grid-column:1/-1;border-top:1px solid #FFFFFF2E;padding-top:20px;font-size:14px}
+footer a{color:#fff}
+@media (max-width:760px){footer .w{grid-template-columns:1fr}}
+</style>
+<footer>
+  <div class="w">
+    <div class="fb"><img src="logo.png" alt="" width="44" height="44"><p><b style="color:#fff">Tide School</b><br>Sea Sense is Tide School's international water-safety programme for schools.</p></div>
+    <div><h4>Contact</h4><p>Schools: schools@tide-school.org<br>Sponsors: sponsors@tide-school.org<br>Everything else: hello@tide-school.org</p></div>
+    <div><h4>Follow</h4><p><a href="https://www.instagram.com/tide._school/" target="_blank" rel="noopener">Instagram @tide._school</a></p></div>
+    <p class="legal">© 2026 Tide School CIC · www.tide-school.org</p>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+
+  // Word for word from the Sea Sense Feedback Form, from staff who offered a quote for sharing. Role only, as in the app.
+  const QUOTES = [
+    ["This was essential learning for children living in a community by the sea.", "Headteacher"],
+    ["The assembly and workshop were fantastic for our pupils. They were really engaging and taught them crucial information.", "Headteacher"],
+    ["Really good experience. The children enjoyed getting involved and came back to the classroom asking questions and talking about it.", "Year 6 teacher"],
+    ["It was really informative, well delivered and vital for children's understanding of safety around the water.", "Class teacher"],
+    ["The workshop was engaging and practical and got the key message across in an easy to follow and informative way.", "Year 6 teacher"],
+    ["Gave children valuable knowledge they need to keep safe.", "Year 6 teacher"]
+  ];
+  $("quotes").innerHTML = QUOTES.map(([q, who]) => `<figure><blockquote>“${esc(q)}”</blockquote><figcaption>${esc(who)}</figcaption></figure>`).join("");
+
+  const TICKS = [
+    ["Your community, your schools.", "You choose the area; we approach schools near your sites, staff or customers."],
+    ["Your name in every family's home.", "The Book of Tides carries your brand, personalised for each school."],
+    ["A story people share.", "Sponsored mornings regularly attract local press and social media coverage."],
+    ["Staff can take part.", "Your teams can join Sea Hero beach cleans alongside pupils."],
+    ["No admin for you.", "We handle booking, coaches, delivery, materials and reporting."]
+  ];
+  $("ticks").innerHTML = TICKS.map(([b, t]) => `<li>${arrow}<span><b>${b}</b> ${t}</span></li>`).join("");
+
+  // Pages on the hash: #home, #school, #sponsor (and the two form anchors).
+  const pages = document.querySelectorAll("[data-page]"), navs = document.querySelectorAll("[data-nav]");
+  const route = () => {
+    const h = (location.hash || "#home").slice(1);
+    const anchor = /-enquire$/.test(h) ? h : null;
+    let page = anchor ? h.replace("-enquire", "") : h;
+    if (!document.querySelector(`[data-page="${page}"]`)) page = "home";
+    pages.forEach(p => p.classList.toggle("on", p.dataset.page === page));
+    navs.forEach(n => n.dataset.nav === page ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current"));
+    if (anchor) $(anchor)?.scrollIntoView(); else window.scrollTo(0, 0);
+  };
+  addEventListener("hashchange", route); route();
+
+  // Workshop animation plays only while on screen; with Reduce Motion it shows controls instead.
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vids = document.querySelectorAll(".vid");
+  const play = v => v.play().catch(() => { v.controls = true; });
+  const seen = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => { if (!isIntersecting) v.pause(); else if (!v.dataset.off) play(v); }), { threshold: .4 });
+  vids.forEach(v => {
+    v.muted = true;
+    if (still) { v.controls = true; return; }
+    const flip = () => { if (v.controls) return; if (v.paused) { delete v.dataset.off; play(v); } else { v.dataset.off = 1; v.pause(); } };
+    v.addEventListener("click", flip);
+    v.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } });
+    seen.observe(v);
+  });
+
+  // Copy buttons
+  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+    const done = t => { b.textContent = t; setTimeout(() => { b.textContent = "Copy"; }, 1800); };
+    navigator.clipboard?.writeText(b.dataset.copy).then(() => done("Copied"), () => {
+      const r = document.createRange(); r.selectNodeContents(b.previousElementSibling);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); done("Selected");
+    }) ?? done("Select it");
+  }));
+
+  // "I'm a" choices, as in the app's sign-up form
+  const WHO = ["Parent or carer", "Student", "School staff", "Someone else"];
+  $("who").innerHTML = WHO.map(w => `<button type="button" aria-pressed="false">${w}</button>`).join("");
+  const HINT = {
+    "School staff": "Your school email, so we can book in the Sea Sense morning with you.",
+    "Student": "The school office's email, not your own. It's usually on the school's website.",
+    "": "A member of staff or the school office, so we can book in the Sea Sense morning. The office email is usually on the school's website."
+  };
+  const who = () => $("who").querySelector('[aria-pressed="true"]')?.textContent || "";
+  $("who").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    $("who").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("s-hint").textContent = HINT[who()] || HINT[""];
+  }));
+
+  const okEmail = s => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s);
+  // On the real site (tide-school.org, or GitHub Pages while the domain is set up) school sign-ups go to the same
+  // Google Form and private Sheet as the app's Sea Sense sign-up. Inside the preview nothing is sent.
+  const LIVE = /(^|\.)tide-school\.org$|\.github\.io$/.test(location.hostname);
+  if (LIVE) $("note").textContent = "Our new website. The email addresses below are being set up and will work shortly.";
+  const SCHOOL_FORM = { form: "1FAIpQLSc92Khghe6Kb1l10ayXbYdWrfow1eHtu5Eke7_LZ06QBb2neQ", who: "entry.1281159529", school: "entry.1354822166", town: "entry.573168574", contact: "entry.1089680147", comments: "entry.1394405476" };
+  const sendSchool = async a => {
+    const body = new URLSearchParams();
+    for (const [k, v] of Object.entries(a)) if (SCHOOL_FORM[k] && v) body.append(SCHOOL_FORM[k], v);
+    await fetch(`https://docs.google.com/forms/d/e/${SCHOOL_FORM.form}/formResponse`, { method: "POST", mode: "no-cors", credentials: "omit", body });
+  };
+  $("form-school").addEventListener("submit", async e => {
+    e.preventDefault();
+    const m = $("s-msg"), v = id => $(id).value.trim();
+    const bad = !who() ? [$("who").querySelector("button"), "Please choose who you are."]
+      : !v("s-school") ? [$("s-school"), "Please add the school's name."]
+      : !v("s-town") ? [$("s-town"), "Please add the town or village."]
+      : !okEmail(v("s-contact")) ? [$("s-contact"), "Please add a contact email for the school."] : null;
+    if (bad) { m.textContent = bad[1]; bad[0].focus(); return; }
+    if (!LIVE) { m.innerHTML = `<span class="done">Thank you. You've signed up <b>${esc(v("s-school"))}</b>, ${esc(v("s-town"))}. In this preview nothing has been sent; on the live site this goes straight to the Sea Sense team.</span>`; return; }
+    const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true; m.textContent = "Sending…";
+    try {
+      await sendSchool({ who: who(), school: v("s-school"), town: v("s-town"), contact: v("s-contact"), comments: v("s-notes") });
+      m.innerHTML = `<span class="done"><b>Thank you.</b> You've signed up <b>${esc(v("s-school"))}</b>, ${esc(v("s-town"))}. We'll look for funding and be in touch with the school. Every sign-up makes the case stronger, so do ask other parents and teachers to add theirs.</span>`;
+      e.target.querySelectorAll("input,textarea").forEach(i => { i.value = ""; });
+    } catch { m.textContent = "Couldn't send. Check your connection and try again."; }
+    btn.disabled = false;
+  });
+
+  $("form-sponsor").addEventListener("submit", e => {
+    e.preventDefault();
+    const m = $("p-msg"), v = id => $(id).value.trim();
+    const bad = !v("p-org") ? [$("p-org"), "Please add your organisation."]
+      : !v("p-name") ? [$("p-name"), "Please add your name."]
+      : !okEmail(v("p-email")) ? [$("p-email"), "Please check your email address."] : null;
+    if (bad) { m.textContent = bad[1]; bad[0].focus(); return; }
+    if (!LIVE) { m.innerHTML = `<span class="done">Thank you, ${esc(v("p-name"))}. In this preview nothing has been sent; on the live site we'd reply within two working days to arrange a call.</span>`; return; }
+    // No sponsor form backend yet: hand the visitor a ready-written email to send.
+    const text = `Hello Tide School,\n\nI'd like to talk about sponsoring Sea Sense.\n\nOrganisation: ${v("p-org")}\nName: ${v("p-name")}\nEmail: ${v("p-email")}\nCountry: ${$("p-country").value}\nArea: ${v("p-area")}\nSchools: ${$("p-schools").value}\n\n${v("p-notes")}`;
+    m.innerHTML = `<span class="done"><b>Thank you, ${esc(v("p-name"))}.</b> Please send this to <b>sponsors@tide-school.org</b> and we'll reply within two working days to arrange a call.<br><a href="mailto:sponsors@tide-school.org?subject=${encodeURIComponent("Sponsoring Sea Sense")}&body=${encodeURIComponent(text)}">Open it in your email app</a></span>`;
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
