@@ -11,8 +11,10 @@
     [0.6, 5.8, "Most of us are never taught how the sea works."],
     [6.2, 11.2, "So every year, people get into trouble at the coast."],
     [26.1, 31, "36,213 people needed help from RNLI lifeguards on UK beaches in 2025."],
-    [45.2, 51.3, "Sea Sense solves this. Professional watersports coaches go into schools and teach life-saving knowledge of tides, waves, winds and currents."],
-    [62.5, 67.8, "And it's free for schools, funded by local sponsors who are committed to supporting their communities."]
+    [45.2, 48.1, "Sea Sense solves this."],
+    [48.2, 51.4, "Professional coaches go into schools to teach tides, waves, winds and currents."],
+    [62.5, 65.1, "And it's free for schools, funded by local sponsors"],
+    [65.2, 67.8, "who are committed to supporting their communities."]
   ];
   const LINES = [
     [13, 17, "dad", "Flat calm! Perfect for a paddle."],
@@ -194,16 +196,35 @@
     }
   }
 
+  // offshore wind: flat arrows lying on the ground plane, foreshortened as they travel out to sea
+  const WIND_LANES = [[380, 0.05], [560, 0.6], [1010, 0.3], [1180, 0.82], [1330, 0.45], [250, 0.7], [870, 0.95]];
+  function gp(u, d) { return [persX(u, d * 0.95), lerp(735, HOR + 6, Math.pow(d, 0.62))]; }
   function drawWind(ctx, t, clock) {
     const a = ss(17.4, 18.6, t) * (1 - ss(66, 67.5, t));
     if (a <= 0) return;
-    for (let i = 0; i < 8; i++) {
-      const p = (clock * 0.16 + i / 8) % 1, lane = 120 + i * 190;
-      const y = lerp(720, HOR + 40, Math.pow(p, 0.8)), x = persX(lane, p * 0.9), s = 1.15 - 0.85 * p;
-      ctx.save(); ctx.globalAlpha = a * Math.min(1, p * 5, (1 - p) * 4); ctx.translate(x, y); ctx.scale(s, s);
-      ctx.beginPath(); ctx.moveTo(-9, 34); ctx.lineTo(-9, -6); ctx.lineTo(-22, -6); ctx.lineTo(0, -34); ctx.lineTo(22, -6); ctx.lineTo(9, -6); ctx.lineTo(9, 34); ctx.closePath();
-      ctx.fillStyle = C.gold; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.navy; ctx.stroke(); ctx.restore();
+    const gusty = 1 + 0.6 * ss(30.8, 31.6, t) * (1 - ss(34.6, 35.4, t));
+    for (const [lane, ph] of WIND_LANES) {
+      const d0 = ((clock * 0.085 * gusty + ph) % 1) * 0.9, len = 0.2, hw = 13, hh = 36, hl = 0.075;
+      const fade = a * Math.min(1, d0 * 8, (0.9 - d0) * 5);
+      if (fade <= 0) continue;
+      const pts = [[-hw, d0], [-hw, d0 + len - hl], [-hh, d0 + len - hl], [0, d0 + len], [hh, d0 + len - hl], [hw, d0 + len - hl], [hw, d0]].map(([u, d]) => gp(lane + u, d));
+      ctx.save(); ctx.globalAlpha = fade;
+      // soft shadow on the surface
+      ctx.beginPath(); pts.forEach(([x, y], k) => k ? ctx.lineTo(x, y + 4) : ctx.moveTo(x, y + 4)); ctx.closePath(); ctx.fillStyle = "rgba(12,40,90,0.25)"; ctx.fill();
+      ctx.beginPath(); pts.forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath();
+      const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts[3][0], pts[3][1]); g.addColorStop(0, "rgba(255,255,255,0.1)"); g.addColorStop(0.4, "rgba(255,255,255,0.9)"); g.addColorStop(1, "#FFFFFF");
+      ctx.fillStyle = g; ctx.fill(); ctx.lineJoin = "round"; ctx.lineWidth = Math.max(1, 2.4 * (1 - d0)); ctx.strokeStyle = "rgba(12,40,90,0.35)"; ctx.stroke();
+      ctx.restore();
     }
+    // a few wind streaks skimming the water
+    ctx.save(); ctx.lineCap = "round";
+    for (let i = 0; i < 14; i++) {
+      const d = ((clock * 0.12 * gusty + i * 0.137) % 1) * 0.85 + 0.08, u = 80 + ((i * 397) % 1440);
+      const [x1, y1] = gp(u, d), [x2, y2] = gp(u, d + 0.06);
+      ctx.globalAlpha = a * 0.5 * Math.sin(Math.PI * ((d - 0.08) / 0.85)); ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.max(1, 3 * (1 - d));
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    }
+    ctx.restore();
   }
 
   function drawDrift(ctx, t) {
@@ -216,18 +237,51 @@
     const b = (q => { const u = 1 - q; return [u*u*u*pts[0][0] + 3*u*u*q*pts[1][0] + 3*u*q*q*pts[2][0] + q*q*q*pts[3][0], u*u*u*pts[0][1] + 3*u*u*q*pts[1][1] + 3*u*q*q*pts[2][1] + q*q*q*pts[3][1]]; })(k);
     const s = 1 - 0.75 * k;
     ctx.translate(b[0], b[1]); ctx.scale(s, s);
-    ctx.fillStyle = "#fff"; ctx.strokeStyle = C.navy; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(0, 0, 60, 13, -0.5, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.save(); ctx.rotate(-0.5); ctx.scale(1, 0.32); ctx.translate(-64, 0); ctx.rotate(Math.PI / 2); sup(ctx, 128, 26, 4); ctx.restore();
     ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(-4, -26, 9, 0, 7); ctx.fill(); ctx.fillRect(-9, -18, 10, 18);
     if (k > 0.55) { ctx.fillStyle = C.rip; ctx.beginPath(); ctx.arc(44, -50, 22, 0, 7); ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = "900 32px " + FONT; ctx.textAlign = "center"; ctx.fillText("!", 44, -39); }
     ctx.restore();
   }
 
   // people: dad and daughter
+  // ---------- paddleboard and paddle ----------
+  // board drawn in local space: tail at y=0, nose at y=-L
+  function supShape(ctx, L, w) {
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.34, 0);
+    ctx.bezierCurveTo(-w * 0.5, -L * 0.12, -w * 0.52, -L * 0.42, -w * 0.5, -L * 0.55);
+    ctx.bezierCurveTo(-w * 0.46, -L * 0.8, -w * 0.18, -L * 0.97, 0, -L);
+    ctx.bezierCurveTo(w * 0.18, -L * 0.97, w * 0.46, -L * 0.8, w * 0.5, -L * 0.55);
+    ctx.bezierCurveTo(w * 0.52, -L * 0.42, w * 0.5, -L * 0.12, w * 0.34, 0);
+    ctx.quadraticCurveTo(0, w * 0.06, -w * 0.34, 0);
+    ctx.closePath();
+  }
+  function sup(ctx, L, w, lw) {
+    supShape(ctx, L, w); ctx.fillStyle = "#1FA3B8"; ctx.fill();
+    ctx.save(); ctx.translate(0, -L * 0.03); ctx.scale(0.78, 0.95); supShape(ctx, L, w); ctx.fillStyle = "#FFFFFF"; ctx.fill(); ctx.restore();
+    ctx.fillStyle = "#3B4256"; rr(ctx, -w * 0.3, -L * 0.5, w * 0.6, L * 0.4, w * 0.14); ctx.fill();          // deck pad
+    ctx.strokeStyle = "#5A6278"; ctx.lineWidth = lw * 0.5; for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.moveTo(-w * 0.22, -L * (0.1 + i * 0.066)); ctx.lineTo(w * 0.22, -L * (0.1 + i * 0.066)); ctx.stroke(); }
+    ctx.fillStyle = C.navy; rr(ctx, -w * 0.13, -L * 0.56, w * 0.26, L * 0.035, L * 0.017); ctx.fill();       // carry handle
+    ctx.fillStyle = "#F2C230"; ctx.beginPath(); ctx.moveTo(0, -L * 0.93); ctx.lineTo(w * 0.07, -L * 0.82); ctx.lineTo(-w * 0.07, -L * 0.82); ctx.closePath(); ctx.fill(); // nose logo
+    supShape(ctx, L, w); ctx.strokeStyle = C.navy; ctx.lineWidth = lw; ctx.stroke();
+  }
+  // paddle in local space: blade tip at y=0, grip at y=-L
+  function paddle(ctx, L, lw) {
+    ctx.lineCap = "round"; ctx.strokeStyle = "#2A2F44"; ctx.lineWidth = lw * 1.6;
+    ctx.beginPath(); ctx.moveTo(0, -L * 0.2); ctx.lineTo(0, -L * 0.98); ctx.stroke();
+    ctx.lineWidth = lw * 2.2; ctx.beginPath(); ctx.moveTo(-L * 0.045, -L); ctx.lineTo(L * 0.045, -L); ctx.stroke();   // T-grip
+    ctx.beginPath(); ctx.moveTo(0, -L * 0.24);
+    ctx.bezierCurveTo(L * 0.06, -L * 0.2, L * 0.065, -L * 0.04, L * 0.035, 0); ctx.lineTo(-L * 0.035, 0);
+    ctx.bezierCurveTo(-L * 0.065, -L * 0.04, -L * 0.06, -L * 0.2, 0, -L * 0.24); ctx.closePath();
+    ctx.fillStyle = "#1FA3B8"; ctx.fill(); ctx.strokeStyle = C.navy; ctx.lineWidth = lw * 0.8; ctx.stroke();
+  }
+
   function person(ctx, x, feet, s, kind, o) {
     const dad = kind === "dad";
     const H2 = (dad ? 270 : 178) * s, leg = H2 * 0.42, body = H2 * 0.36, hr = (dad ? 26 : 22) * s;
     const hip = feet - leg, sh = hip - body, sw = Math.sin(o.walk || 0) * 0.45;
     ctx.lineCap = "round";
+    if (o.board) { ctx.save(); ctx.translate(x - 34 * s, feet + 2 * s); paddle(ctx, 300 * s, 3.2 * s); ctx.restore(); ctx.lineCap = "round"; }
     // legs
     ctx.strokeStyle = dad ? "#E2A983" : "#E9B48D"; ctx.lineWidth = (dad ? 16 : 12) * s;
     ctx.beginPath(); ctx.moveTo(x - 7 * s, hip); ctx.lineTo(x - 7 * s + Math.sin(sw) * leg, feet); ctx.moveTo(x + 7 * s, hip); ctx.lineTo(x + 7 * s - Math.sin(sw) * leg, feet); ctx.stroke();
@@ -237,8 +291,11 @@
     ctx.strokeStyle = dad ? "#E2A983" : "#E9B48D"; ctx.lineWidth = (dad ? 13 : 10) * s;
     ctx.beginPath();
     if (o.point) { ctx.moveTo(x + 14 * s, sh + 10 * s); ctx.lineTo(x + 70 * s, sh - 46 * s); }
-    else { ctx.moveTo(x + 16 * s, sh + 8 * s); ctx.lineTo(x + 22 * s - Math.sin(sw) * 20 * s, sh + body * 0.85); }
-    ctx.moveTo(x - 16 * s, sh + 8 * s); ctx.lineTo(x - 22 * s + Math.sin(sw) * 20 * s, sh + body * 0.85); ctx.stroke();
+    else if (!o.board) { ctx.moveTo(x + 16 * s, sh + 8 * s); ctx.lineTo(x + 22 * s - Math.sin(sw) * 20 * s, sh + body * 0.85); }
+    if (o.board) { ctx.moveTo(x - 16 * s, sh + 8 * s); ctx.lineTo(x - 32 * s, sh + body * 0.62); }
+    else { ctx.moveTo(x - 16 * s, sh + 8 * s); ctx.lineTo(x - 22 * s + Math.sin(sw) * 20 * s, sh + body * 0.85); }
+    ctx.stroke();
+    if (o.board) { ctx.fillStyle = dad ? "#E2A983" : "#E9B48D"; ctx.beginPath(); ctx.arc(x - 33 * s, sh + body * 0.62, 8 * s, 0, 7); ctx.fill(); }
     // body
     ctx.fillStyle = dad ? C.accent : "#E8553D"; rr(ctx, x - 22 * s, sh, 44 * s, body + 4 * s, 14 * s); ctx.fill();
     // head
@@ -248,9 +305,10 @@
     if (!dad) { ctx.beginPath(); ctx.ellipse(x - hr - 4 * s, sh - hr + 2 * s, 7 * s, 16 * s, 0.3, 0, 7); ctx.fill(); }
     // board under dad's arm
     if (o.board) {
-      ctx.fillStyle = "#fff"; ctx.strokeStyle = C.navy; ctx.lineWidth = 4 * s;
-      rr(ctx, x + 26 * s, feet - 250 * s, 30 * s, 236 * s, 15 * s); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = C.stream; ctx.fillRect(x + 38 * s, feet - 230 * s, 6 * s, 196 * s);
+      ctx.save(); ctx.translate(x + 52 * s, feet + 2 * s); ctx.rotate(0.04); sup(ctx, 390 * s, 64 * s, 4 * s); ctx.restore();
+      // hand gripping the rail
+      ctx.strokeStyle = "#E2A983"; ctx.lineWidth = 13 * s; ctx.beginPath(); ctx.moveTo(x + 16 * s, sh + 8 * s); ctx.lineTo(x + 26 * s, sh + body * 0.8); ctx.stroke();
+      ctx.fillStyle = "#E2A983"; ctx.beginPath(); ctx.arc(x + 27 * s, sh + body * 0.8, 8 * s, 0, 7); ctx.fill();
     }
   }
   function head(ctx, x, y, kind, clock, k) {
@@ -267,14 +325,17 @@
     const walking = (t > 12 && t < 15.3) || (t > 57 && t < 61.6);
     const ph = walking ? clock * 9 : 0;
     // board left on the shingle once they head for a swim
-    if (t >= 57) { ctx.fillStyle = "#fff"; ctx.strokeStyle = C.navy; ctx.lineWidth = 4; rr(ctx, 470, 812, 300, 36, 18); ctx.fill(); ctx.stroke(); ctx.fillStyle = C.stream; ctx.fillRect(495, 826, 250, 7); }
+    if (t >= 57) {
+      ctx.save(); ctx.translate(420, 838); ctx.scale(1, 0.42); ctx.rotate(Math.PI / 2); sup(ctx, 470, 84, 10); ctx.restore();
+      ctx.save(); ctx.translate(470, 872); ctx.scale(1, 0.4); ctx.rotate(Math.PI / 2 + 0.04); paddle(ctx, 360, 5); ctx.restore();
+    }
     if (swim) { head(ctx, 650 + Math.sin(clock * 0.4) * 20, 622, "dad", clock); head(ctx, 760 + Math.sin(clock * 0.4 + 1) * 20, 626, "girl", clock); return { dad: [650, 560], girl: [760, 570] }; }
     const fy = lerp(800, 662, toSea), sc = lerp(1.3, 0.82, toSea);
     const dx = lerp(dadX, 650, toSea), gx = lerp(girlX, 760, toSea);
     const point = (t > 17.4 && t < 26) || (t > 31 && t < 35);
     person(ctx, dx, fy, sc, "dad", { walk: ph, board: t < 57 });
     person(ctx, gx, fy + 4, sc, "girl", { walk: ph + 1.4, point });
-    return { dad: [dx, fy - 300 * sc], girl: [gx, fy - 205 * sc] };
+    return { dad: [dx, fy - (t < 57 ? 330 : 300) * sc], girl: [gx, fy - 205 * sc] };
   }
 
   function bubble(ctx, text, ax, ay, side, a, ts = 1) {
@@ -334,14 +395,14 @@
       const sun = ss(14, 66, t);
       drawBeach(ctx, t, clock, sun);
       drawWind(ctx, t, clock);
-      drawDrift(ctx, t);
+      // (drift overlay removed)
       const pos = people(ctx, t, clock);
       // dusk light over the whole scene
       ctx.fillStyle = "rgba(70,40,110," + (0.2 * sun) + ")"; ctx.fillRect(0, 0, W, H);
       ctx.restore();
       if (!opts.quiet) {
         for (const [a, b, who, text] of LINES) { const k = fadeIn(t, a, b, 0.3); if (k > 0) bubble(ctx, text, pos[who][0], pos[who][1], who === "dad" ? "left" : "right", k, opts.ts); }
-        drawInset(ctx, t, clock);
+        // (inset removed: only the story on screen)
       }
     }
     drawEnd(ctx, t, clock);
@@ -390,6 +451,10 @@
     const snd = Sound(), cap = root.querySelector(".f-cap p");
     let playing = false, t = still ? 16.2 : 0, t0 = 0, p0 = t, visible = true, raf = 0, ts = 1, lift = 0, sound = false, userPaused = still;
     let capText = "";
+    function fitCap() {   // never more than two lines
+      cap.style.fontSize = ""; let fs = parseFloat(getComputedStyle(cap).fontSize), lh = fs * 1.3;
+      while (cap.scrollHeight > lh * 2 + 2 && fs > 12) { fs -= 1; lh = fs * 1.3; cap.style.fontSize = fs + "px"; }
+    }
     const clockStart = performance.now();
 
     function size() { const w = cv.clientWidth || 800; ts = clamp(1000 / w, 1, 2.0); lift = 95; const r = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(w * r); cv.height = Math.round(w * r * 9 / 16); ctx.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0); }
@@ -406,13 +471,13 @@
       draw(ctx, t, still && !playing ? 5 : clock, { logo, ts, lift });
       snd.level(t);
       const c = CAPTIONS.find(([a, b]) => t >= a && t < b), nt = c ? c[2] : "";
-      if (nt !== capText) { capText = nt; cap.classList.remove("on"); if (nt) { cap.textContent = nt; void cap.offsetWidth; cap.classList.add("on"); } }
+      if (nt !== capText) { capText = nt; cap.classList.remove("on"); if (nt) { cap.textContent = nt; fitCap(); void cap.offsetWidth; cap.classList.add("on"); } }
     }
     function loop() { raf = 0; if (!visible) return; frame(); if (playing) raf = requestAnimationFrame(loop); }
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
     function setBtn() {
       btnPause.setAttribute("aria-label", playing ? "Pause film" : "Play film"); btnPause.dataset.state = playing ? "playing" : "paused";
-      btnSound.setAttribute("aria-pressed", sound); btnSound.querySelector("span").textContent = sound ? "Sound off" : "Sound on";
+      btnSound.setAttribute("aria-pressed", sound); btnSound.setAttribute("aria-label", sound ? "Turn sound off" : "Turn sound on");
     }
     function play() { setT(t); playing = true; if (sound) snd.play(t); setBtn(); kick(); }
     function pause() { playing = false; snd.pause(); setBtn(); frame(); }
