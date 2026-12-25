@@ -9,9 +9,8 @@
   // ---------- script ----------
   // captions only while there is no dialogue: over the Earth at the start, and once they are swimming at the end
   const CAPTIONS = [
-    [0.6, 4.2, "Most of us are never taught how the sea works."],
-    [4.4, 7.8, "So every year, people get into trouble at the coast."],
-    [8.0, 11.4, "36,213 people needed help from RNLI lifeguards on UK beaches in 2025."],
+    [0.6, 5.4, "Most of us are never taught how the sea works."],
+    [5.8, 11.2, "So every year, people get into trouble at the coast."],
     [62.8, 67.0, "Sea Sense coaches go into schools to teach tides, waves, winds and currents."],
     [67.2, 72.2, "It's free for schools, funded by local sponsors who support their communities."]
   ];
