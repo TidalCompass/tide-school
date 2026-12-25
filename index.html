@@ -414,14 +414,33 @@ form .btn{width:100%;margin-top:14px}
   <svg class="sea" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#1C5A93" d="M0 24q50-24 100 0t100 0 100 0 100 0v66H0z"/><path fill="#3D93C4" d="M0 48q40-18 80 0t80 0 80 0 80 0 80 0v42H0z"/><path fill="#FFD700" d="M0 70q50-14 100 0t100 0 100 0 100 0v20H0z"/></svg>
 </section>
 
+<style>
+.bens-head{display:grid;gap:10px;max-width:46em}
+.bens-head .kick{font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.bens{list-style:none;padding:0;margin-left:0;margin-right:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(22px,3vw,34px)}
+.ben{display:grid;gap:14px;align-content:start;background:#FFFFFFB3;border:1.5px solid var(--line);border-radius:20px;padding:clamp(18px,2.2vw,26px)}
+.bi{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--swell)}
+.bi svg{width:38px;height:38px;fill:none;stroke:var(--ground);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ben h3{font-size:clamp(22px,2.3vw,28px);line-height:1.1;letter-spacing:-.02em}
+.ben p{margin-top:6px;font-size:16px;line-height:1.45;color:var(--ink2)}
+@media (max-width:900px){.bens{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.bens{grid-template-columns:1fr;gap:10px}.ben{grid-template-columns:56px 1fr;gap:14px;align-items:start;padding:16px}.bi{width:56px;height:56px}.bi svg{width:30px;height:30px}.ben h3{font-size:22px}.ben p{font-size:15px}}
+</style>
 <section class="band" aria-labelledby="h-funds" style="padding-top:clamp(28px,4vw,48px)">
   <div class="w">
-    <div class="head"><h2 id="h-funds">How sponsors benefit</h2></div>
-    <div class="cards">
-      <div class="card"><small>On the day</small><h3>Your team at the Sea Sense Day</h3><p>Your team is welcome to visit the Sea Sense Day, and we bring the local media on board, so your support becomes a good-news story in your community.</p></div>
-      <div class="card"><small>In every home</small><h3>Your brand on the learning materials</h3><p>Your branding on the digital Book of Tides every family receives, personalised for each school. Each family also gets a free code for the 3D Beach Forecast app, which launches on 1 March 2027, and your logo appears when they use it.</p></div>
-      <div class="card"><small>Afterwards</small><h3>An impact report</h3><p>Testimonials from the schools and a short report showing the positive impact of your sponsorship, ready to share inside and outside your organisation.</p></div>
+    <div class="bens-head">
+      <span class="kick">How sponsors benefit</span>
+      <h2 id="h-funds">Good for your community. Great for your brand.</h2>
+      <p class="sub">Sponsoring a school is a ready-made CSR project that local people see, share and remember.</p>
     </div>
+    <ul class="bens">
+      <li class="ben"><span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 01-2-2z"/><path d="M17 9h3v8a2 2 0 01-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/></svg></span><div><h3>In the local news</h3><p>We bring local press, radio and TV to the Sea Sense Day, so your support becomes a good-news story. Sea Sense has featured on BBC and ITV.</p></div></li>
+      <li class="ben"><span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><div><h3>In every family's home</h3><p>Your logo on the Book of Tides that every family receives, personalised for their school.</p></div></li>
+      <li class="ben"><span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M9.5 11.5q1.25-1.5 2.5 0t2.5 0"/></svg></span><div><h3>On every family's phone</h3><p>A free code for the 3D Beach Forecast app (launching 1 March 2027). Your logo appears every time they check the sea.</p></div></li>
+      <li class="ben"><span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 17v-3M12 17v-6M15 17v-4"/></svg></span><div><h3>Ready for your CSR report</h3><p>An impact report with testimonials from the school and the numbers reached, ready for your CSR and ESG reporting.</p></div></li>
+      <li class="ben"><span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0111 0"/><path d="M13.5 15.5a4.5 4.5 0 018 3.5"/></svg></span><div><h3>Your team on the day</h3><p>Colleagues are welcome at the Sea Sense Day. It is a rewarding morning that staff remember and talk about.</p></div></li>
+      <li class="ben"><span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span><div><h3>A name families trust</h3><p>Be known locally as the business that helps keep children safe at the coast.</p></div></li>
+    </ul>
   </div>
 </section>
 
@@ -587,8 +606,11 @@ footer a{color:#fff}
     pages.forEach(p => p.classList.toggle("on", p.dataset.page === page));
     { const f = document.querySelector("[data-film]"); if (page !== "home") f?.pauseFilm?.(); else f?.resumeFilm?.(); }
     navs.forEach(n => n.dataset.nav === page ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current"));
-    if (anchor) $(anchor)?.scrollIntoView(); else window.scrollTo(0, 0);
+    const go = () => { if (anchor) $(anchor)?.scrollIntoView(); else window.scrollTo(0, 0); };
+    go(); requestAnimationFrame(go);
   };
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); route(); } });
   addEventListener("hashchange", route); route();
 
   // Workshop animation plays only while on screen; with Reduce Motion it shows controls instead.
