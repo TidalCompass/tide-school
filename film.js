@@ -31,8 +31,7 @@
     [56.8, 60.4, "girl", "Let's go for a dip now, and paddle tomorrow when the wind's cross-shore."],
     [60.6, 62.4, "dad", "Deal!"]
   ];
-  const GULLS = [13.4, 23.6, 33.2, 47.5, 57.8, 64.2];
-
+  
   // ---------- helpers ----------
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, k) => a + (b - a) * k;
@@ -156,16 +155,6 @@
       ctx.beginPath(); ctx.ellipse(x, y, 16 * s + 2, 3 * s + 1, 0, 0, 7); ctx.fill();
     }
     ctx.globalAlpha = 1;
-    // pier (Deal Pier runs straight out to sea)
-    const px0 = 1290, px1 = 1080, py0 = SHORE + 10, py1 = HOR + 34;
-    ctx.fillStyle = mix("#8F9AA6", "#77708C", sun);
-    for (let i = 0; i <= 14; i++) { const k = i / 14, kk = Math.pow(k, 0.7); const x = lerp(px0, px1, kk), y = lerp(py0, py1, kk), w = lerp(9, 2, kk), h = lerp(70, 10, kk); ctx.fillRect(x - w / 2, y, w, h); }
-    ctx.fillStyle = mix("#DDE3E8", "#BBB0C2", sun);
-    ctx.beginPath(); ctx.moveTo(px0 - 34, py0); ctx.lineTo(px1 - 6, py1); ctx.lineTo(px1 + 6, py1); ctx.lineTo(px0 + 34, py0); ctx.fill();
-    ctx.fillStyle = mix("#F3F6F8", "#D7CBD9", sun); ctx.fillRect(px1 - 24, py1 - 22, 48, 22);
-    ctx.fillStyle = C.navy; ctx.fillRect(px1 - 26, py1 - 26, 52, 5);
-    ctx.strokeStyle = mix("#59636E", "#4D4760", sun); ctx.lineWidth = 2;
-    for (let i = 1; i < 10; i++) { const kk = Math.pow(i / 10, 0.7), x = lerp(px0 + 30, px1 + 5, kk), y = lerp(py0, py1, kk), h = lerp(56, 10, kk); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - h); ctx.stroke(); }
     // shoreline foam
     ctx.fillStyle = "rgba(255,255,255,0.85)";
     ctx.beginPath(); ctx.moveTo(0, SHORE); for (let x = 0; x <= W; x += 40) ctx.lineTo(x, SHORE - 4 + Math.sin(x * 0.02 + clock * 1.3) * 3); ctx.lineTo(W, SHORE + 8); ctx.lineTo(0, SHORE + 8); ctx.fill();
@@ -173,6 +162,47 @@
     const bg = ctx.createLinearGradient(0, SHORE, 0, H);
     bg.addColorStop(0, mix(C.sand, "#CFA88A", sun)); bg.addColorStop(1, mix(C.sand2, "#9F7F70", sun));
     ctx.fillStyle = bg; ctx.beginPath(); ctx.moveTo(0, SHORE + 6); for (let x = 0; x <= W; x += 40) ctx.lineTo(x, SHORE + 6 + Math.sin(x * 0.02 + clock * 1.3) * 3); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+    // pier (Deal Pier runs straight out to sea), drawn in true perspective towards the vanishing point
+    {
+      const VPX = 800, Y0 = SHORE + 12, uL = 1440, uR = 1540, zEnd = 4.3, Z0 = 0.8, DECK = 64, RAIL = 26;
+      const P = (u, z, h = 0) => [VPX + (u - VPX) / z, HOR + (Y0 - HOR) / z - h / z];
+      const leg = mix("#6F7A86", "#615B76", sun), deckTop = mix("#E4E9ED", "#C7BCCD", sun), deckSide = mix("#A9B3BD", "#8E869F", sun), rail = mix("#4E5966", "#463F5A", sun);
+      // reflection under the pier
+      ctx.save(); ctx.globalAlpha = 0.1; ctx.fillStyle = leg;
+      ctx.beginPath(); [P(uL, 1), P(uL, zEnd), P(uR, zEnd), P(uR, 1)].forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fill(); ctx.restore();
+      // piles and cross-bracing, far to near
+      const zs = []; for (let z = zEnd; z >= Z0 + 0.02; z -= 0.22) zs.push(z);
+      for (const z of zs) {
+        for (const u of [uL + 6, uR - 6]) {
+          const [x, yw] = P(u, z), [, yd] = P(u, z, DECK);
+          ctx.strokeStyle = leg; ctx.lineWidth = Math.max(1, 9 / z); ctx.beginPath(); ctx.moveTo(x, yw); ctx.lineTo(x, yd); ctx.stroke();
+        }
+        const [a1, b1] = P(uL + 6, z, DECK * 0.15), [a2, b2] = P(uR - 6, z, DECK * 0.85);
+        ctx.lineWidth = Math.max(0.6, 3 / z); ctx.beginPath(); ctx.moveTo(a1, b1); ctx.lineTo(a2, b2); ctx.stroke();
+      }
+      // deck: near side face (left edge faces us) and top surface
+      const quad = pts => { ctx.beginPath(); pts.forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fill(); };
+      ctx.fillStyle = deckSide; quad([P(uL, Z0, DECK), P(uL, zEnd, DECK), P(uL, zEnd, DECK - 12), P(uL, Z0, DECK - 12)]);
+      ctx.fillStyle = deckTop; quad([P(uL, Z0, DECK), P(uL, zEnd, DECK), P(uR, zEnd, DECK), P(uR, Z0, DECK)]);
+      // railings with posts and lamps
+      ctx.strokeStyle = rail;
+      for (const u of [uL, uR]) {
+        ctx.lineWidth = 2; ctx.beginPath(); let [x, y] = P(u, Z0, DECK + RAIL); ctx.moveTo(x, y); [x, y] = P(u, zEnd, DECK + RAIL); ctx.lineTo(x, y); ctx.stroke();
+        for (let z = Z0 + 0.04, n = 0; z < zEnd; z += 0.16, n++) {
+          const [x1, y1] = P(u, z, DECK), [, y2] = P(u, z, DECK + RAIL); ctx.lineWidth = Math.max(0.6, 2.4 / z); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1, y2); ctx.stroke();
+          if (n % 5 === 2) { const [, y3] = P(u, z, DECK + 78); ctx.lineWidth = Math.max(0.8, 3 / z); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1, y3); ctx.stroke(); ctx.fillStyle = mix("#FFF4C8", "#FFD98A", sun); ctx.beginPath(); ctx.arc(x1, y3, Math.max(1.2, 6 / z), 0, 7); ctx.fill(); }
+        }
+      }
+      // café building at the end of the pier: we see its shore-facing front and its left side
+      const bA = zEnd - 0.55, bB = zEnd, bL = uL - 18, bR = uR + 18, BH = 64, ROOF = 10;
+      ctx.fillStyle = mix("#C9D2DA", "#A69CB4", sun); quad([P(bL, bA, DECK), P(bL, bB, DECK), P(bL, bB, DECK + BH), P(bL, bA, DECK + BH)]);   // side
+      ctx.fillStyle = mix("#F4F7F9", "#DCD0DE", sun); quad([P(bL, bA, DECK), P(bR, bA, DECK), P(bR, bA, DECK + BH), P(bL, bA, DECK + BH)]);   // front
+      ctx.fillStyle = mix("#2E5E86", "#3E3F6E", sun); quad([P(bL + 10, bA, DECK + 16), P(bR - 10, bA, DECK + 16), P(bR - 10, bA, DECK + BH - 12), P(bL + 10, bA, DECK + BH - 12)]);   // glazing
+      ctx.fillStyle = mix("#F4F7F9", "#DCD0DE", sun);
+      for (let k = 1; k < 6; k++) { const u = lerp(bL + 10, bR - 10, k / 6); const [x1, y1] = P(u, bA, DECK + 16), [, y2] = P(u, bA, DECK + BH - 12); ctx.fillRect(x1 - 0.8, y2, 1.6, y1 - y2); }
+      ctx.fillStyle = C.navy; quad([P(bL - 6, bA - 0.04, DECK + BH), P(bR + 6, bA - 0.04, DECK + BH), P(bR + 6, bB + 0.04, DECK + BH), P(bL - 6, bB + 0.04, DECK + BH)]);   // roof overhang
+      quad([P(bL - 6, bA - 0.04, DECK + BH), P(bR + 6, bA - 0.04, DECK + BH), P(bR + 6, bA - 0.04, DECK + BH + ROOF), P(bL - 6, bA - 0.04, DECK + BH + ROOF)]);
+    }
     for (const [x, y, r, k] of PEBBLES) { ctx.fillStyle = k < 0.5 ? "rgba(120,90,60,0.25)" : "rgba(255,255,255,0.35)"; ctx.beginPath(); ctx.ellipse(x, y, r * 1.4, r, 0, 0, 7); ctx.fill(); }
     // fishing boat pulled up on the shingle (as at Deal)
     ctx.save(); ctx.translate(140, 740);
@@ -344,7 +374,7 @@
     ctx.save(); ctx.globalAlpha = a; ctx.font = "700 " + Math.round(34 * ts) + "px " + FONT;
     const lines = wrapText(ctx, text, Math.min(1000, 520 * ts)), lh = 42 * ts;
     const w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 48 * ts, h = lines.length * lh + 30 * ts;
-    let x = side === "left" ? ax - w + 60 : ax - 60; x = clamp(x, 120, W - w - (ts > 1.3 ? 270 : 120));   // keep clear of the sound icon on phones
+    let x = side === "left" ? ax - w + 60 : ax - 60; x = clamp(x, 120, W - w - 120);
     const y = clamp(ay - h - 30, ts > 1.3 ? 56 : 160, H);
     rr(ctx, x, y, w, h, 24); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.navy; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(clamp(ax - 18, x + 20, x + w - 50), y + h - 2); ctx.lineTo(ax, Math.min(ay - 6, y + h + 34)); ctx.lineTo(clamp(ax + 16, x + 36, x + w - 20), y + h - 2); ctx.fillStyle = "#fff"; ctx.fill();
@@ -410,48 +440,13 @@
     drawEnd(ctx, t, clock);
   }
 
-  // ---------- sound: waves and gulls ----------
-  function Sound() {
-    let ac, master, waves, swell, nodes = [], muted = false;
-    function init() {
-      ac = new (window.AudioContext || window.webkitAudioContext)();
-      master = ac.createGain(); master.gain.value = 0.9; master.connect(ac.destination);
-      const len = ac.sampleRate * 4, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
-      let last = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.2; }
-      const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
-      const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 700;
-      waves = ac.createGain(); waves.gain.value = 0;
-      swell = ac.createGain(); swell.gain.value = 0.6;
-      const lfo = ac.createOscillator(); lfo.frequency.value = 0.13; const lg = ac.createGain(); lg.gain.value = 0.4; lfo.connect(lg); lg.connect(swell.gain); lfo.start();
-      src.connect(lp); lp.connect(swell); swell.connect(waves); waves.connect(master); src.start();
-    }
-    function gull(at) {
-      for (let n = 0; n < 3; n++) {
-        const t0 = at + n * 0.42, o = ac.createOscillator(), g = ac.createGain(), bp = ac.createBiquadFilter();
-        o.type = "triangle"; bp.type = "bandpass"; bp.frequency.value = 1900; bp.Q.value = 2.5;
-        o.frequency.setValueAtTime(1300, t0); o.frequency.linearRampToValueAtTime(2300, t0 + 0.08); o.frequency.exponentialRampToValueAtTime(900, t0 + 0.34);
-        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.16, t0 + 0.04); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.36);
-        o.connect(bp); bp.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 0.4); nodes.push(o);
-      }
-    }
-    return {
-      play(r) { if (!ac) init(); ac.resume(); this.clear(); const now = ac.currentTime; for (const g of GULLS) { const gr = realT(g); if (gr > r) gull(now + gr - r); } },
-      clear() { nodes.forEach(n => { try { n.stop(); } catch (e) {} }); nodes = []; },
-      pause() { this.clear(); if (ac) ac.suspend(); },
-      level(t) { if (!ac) return; const v = muted ? 0 : 0.38 * ss(11, 13, t) ; waves.gain.setTargetAtTime(v, ac.currentTime, 0.3); master.gain.setTargetAtTime(muted ? 0 : 0.9, ac.currentTime, 0.05); },
-      mute(m) { muted = m; },
-      get muted() { return muted; }
-    };
-  }
-
-  // ---------- player: autoplays silently, sound and voices on request ----------
+  // ---------- player: autoplays silently and loops ----------
   function mount(root) {
     const cv = root.querySelector("canvas"), ctx = cv.getContext("2d");
-    const btnSound = root.querySelector(".f-sound");
     const logo = new Image(); logo.src = "logo.png";
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const snd = Sound(), cap = root.querySelector(".f-cap p"), mid = root.querySelector(".f-mid");
-    let playing = false, t = still ? realT(16.2) : 0, t0 = 0, p0 = t, visible = true, raf = 0, ts = 1, lift = 0, sound = false, userPaused = still;
+    const cap = root.querySelector(".f-cap p"), mid = root.querySelector(".f-mid");
+    let playing = false, t = still ? realT(16.2) : 0, t0 = 0, p0 = t, visible = true, raf = 0, ts = 1, lift = 0, userPaused = still;
     let capText = "";
     function fitCap() {   // never more than two lines
       cap.style.fontSize = ""; let fs = parseFloat(getComputedStyle(cap).fontSize), lh = fs * 1.3;
@@ -468,11 +463,10 @@
       if (playing) {
         let nt = p0 + (now - t0) / 1000;
         t = Math.min(RLEN, nt);
-        if (t >= RLEN) { setT(0); t = 0; if (sound) snd.play(0); }   // loops forever
+        if (t >= RLEN) { setT(0); t = 0; }   // loops forever
       }
       const st = storyT(t);
       draw(ctx, st, still && !playing ? 5 : clock, { logo, ts, lift });
-      snd.level(st);
       const c = CAPTIONS.find(([a, b]) => st >= a && st < b), nt = c ? c[2] + (c[3] ? "|mid" : "") : "";
       if (nt !== capText) {
         capText = nt; cap.classList.remove("on"); mid.classList.remove("on");
@@ -481,18 +475,9 @@
     }
     function loop() { raf = 0; if (!visible) return; frame(); if (playing) raf = requestAnimationFrame(loop); }
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-    function setBtn() {
-      btnSound.setAttribute("aria-pressed", sound); btnSound.setAttribute("aria-label", sound ? "Turn sound off" : "Turn sound on");
-    }
-    function play() { setT(t); playing = true; if (sound) snd.play(t); setBtn(); kick(); }
-    function pause() { playing = false; snd.pause(); setBtn(); frame(); }
+    function play() { setT(t); playing = true; kick(); }
+    function pause() { playing = false; frame(); }
 
-    btnSound.addEventListener("click", () => {
-      sound = !sound;
-      if (sound) { userPaused = false; if (playing) snd.play(t); else play(); }
-      else snd.pause();
-      setBtn();
-    });
 
     new IntersectionObserver(es => {
       visible = es[0].isIntersecting;
@@ -503,7 +488,7 @@
     document.addEventListener("visibilitychange", () => { if (document.hidden && playing) pause(); else if (!document.hidden && visible && !userPaused && true) play(); });
     root.pauseFilm = () => { if (playing) pause(); };
     root.resumeFilm = () => { if (!playing && !userPaused && visible && true) play(); };
-    size(); setBtn(); frame(); kick();
+    size(); frame(); kick();
   }
 
   const RLEN = realT(LEN);
