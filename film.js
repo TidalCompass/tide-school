@@ -2,7 +2,7 @@
 // Drawn on a canvas in the 3D Beach Forecast style. Captions are part of the picture.
 // Sound (waves and gulls) is made with Web Audio when the viewer presses play.
 (() => {
-  const W = 1600, H = 900, LEN = 75;
+  const W = 1600, H = 900, LEN = 69;
   const C = { navy: "#0C285A", ink: "#20243F", gold: "#FFD700", stream: "#9FE4FF", mist: "#E4F6FF", accent: "#12459C", rip: "#C0392B", sand: "#E9C686", sand2: "#D6AE68" };
   const FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif';
 
@@ -12,8 +12,7 @@
     [6.2, 11.2, "So every year, people get into trouble at the coast."],
     [26.1, 31, "36,213 people needed help from RNLI lifeguards on UK beaches in 2025."],
     [45.2, 51.3, "Sea Sense solves this. Professional watersports coaches go into schools and teach life-saving knowledge of tides, waves, winds and currents."],
-    [62.5, 67.8, "And it's free for schools, funded by local sponsors who are committed to supporting their communities."],
-    [68.6, 75.5, "Sea Sense, by Tide School."]
+    [62.5, 67.8, "And it's free for schools, funded by local sponsors who are committed to supporting their communities."]
   ];
   const LINES = [
     [13, 17, "dad", "Flat calm! Perfect for a paddle."],
@@ -320,11 +319,10 @@
     }
   }
 
-  function drawEnd(ctx, t, logo) {
-    const a = ss(67.6, 68.8, t); if (a <= 0) return;
-    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.navy; ctx.fillRect(0, 0, W, H);
-    if (logo && logo.complete && logo.naturalWidth) { ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 420, 170, 0, 7); ctx.clip(); ctx.drawImage(logo, W / 2 - 170, 250, 340, 340); ctx.restore(); }
-    ctx.restore();
+  // the last second dissolves back into the opening shot, so the loop is seamless
+  function drawEnd(ctx, t, clock) {
+    const a = ss(67.6, LEN, t); if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; drawSpace(ctx, 0, clock); ctx.restore();
   }
 
   function draw(ctx, t, clock, opts = {}) {
@@ -346,7 +344,7 @@
         drawInset(ctx, t, clock);
       }
     }
-    drawEnd(ctx, t, opts.logo);
+    drawEnd(ctx, t, clock);
   }
 
   // ---------- sound: waves and gulls ----------
@@ -377,7 +375,7 @@
       play(t) { if (!ac) init(); ac.resume(); this.clear(); const now = ac.currentTime; for (const g of GULLS) if (g > t) gull(now + g - t); },
       clear() { nodes.forEach(n => { try { n.stop(); } catch (e) {} }); nodes = []; },
       pause() { this.clear(); if (ac) ac.suspend(); },
-      level(t) { if (!ac) return; const v = muted ? 0 : 0.38 * ss(11, 13, t) * (1 - ss(70, 75, t)); waves.gain.setTargetAtTime(v, ac.currentTime, 0.3); master.gain.setTargetAtTime(muted ? 0 : 0.9, ac.currentTime, 0.05); },
+      level(t) { if (!ac) return; const v = muted ? 0 : 0.38 * ss(11, 13, t) ; waves.gain.setTargetAtTime(v, ac.currentTime, 0.3); master.gain.setTargetAtTime(muted ? 0 : 0.9, ac.currentTime, 0.05); },
       mute(m) { muted = m; },
       get muted() { return muted; }
     };
@@ -386,7 +384,7 @@
   // ---------- player: autoplays silently, sound and voices on request ----------
   function mount(root) {
     const cv = root.querySelector("canvas"), ctx = cv.getContext("2d");
-    const end = root.querySelector(".f-end"), btnSound = root.querySelector(".f-sound"), btnPause = root.querySelector(".f-pause");
+    const btnSound = root.querySelector(".f-sound"), btnPause = root.querySelector(".f-pause");
     const logo = new Image(); logo.src = "logo.png";
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const snd = Sound(), cap = root.querySelector(".f-cap p");
@@ -403,16 +401,12 @@
       if (playing) {
         let nt = p0 + (now - t0) / 1000;
         t = Math.min(LEN, nt);
-        if (t >= LEN) {
-          if (sound) { playing = false; snd.pause(); setBtn(); }
-          else setT(0);   // silent version loops
-        }
+        if (t >= LEN) { setT(0); t = 0; if (sound) snd.play(0); }   // loops forever
       }
       draw(ctx, t, still && !playing ? 5 : clock, { logo, ts, lift });
       snd.level(t);
       const c = CAPTIONS.find(([a, b]) => t >= a && t < b), nt = c ? c[2] : "";
       if (nt !== capText) { capText = nt; cap.classList.remove("on"); if (nt) { cap.textContent = nt; void cap.offsetWidth; cap.classList.add("on"); } }
-      end.hidden = t < 69;
     }
     function loop() { raf = 0; if (!visible) return; frame(); if (playing) raf = requestAnimationFrame(loop); }
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
@@ -420,27 +414,26 @@
       btnPause.setAttribute("aria-label", playing ? "Pause film" : "Play film"); btnPause.dataset.state = playing ? "playing" : "paused";
       btnSound.setAttribute("aria-pressed", sound); btnSound.querySelector("span").textContent = sound ? "Sound off" : "Sound on";
     }
-    function play() { if (t >= LEN) setT(0); else setT(t); playing = true; if (sound) snd.play(t); setBtn(); kick(); }
+    function play() { setT(t); playing = true; if (sound) snd.play(t); setBtn(); kick(); }
     function pause() { playing = false; snd.pause(); setBtn(); frame(); }
 
     btnPause.addEventListener("click", () => { userPaused = playing; playing ? pause() : play(); });
     btnSound.addEventListener("click", () => {
       sound = !sound;
-      if (sound) { userPaused = false; if (t >= LEN) setT(0); if (playing) snd.play(t); else play(); }
+      if (sound) { userPaused = false; if (playing) snd.play(t); else play(); }
       else snd.pause();
       setBtn();
     });
-    root.querySelector(".f-again").addEventListener("click", () => { setT(0); userPaused = false; play(); });
 
     new IntersectionObserver(es => {
       visible = es[0].isIntersecting;
       if (!visible && playing) { pause(); }
-      else if (visible && !playing && !userPaused && t < LEN) play();
+      else if (visible && !playing && !userPaused && true) play();
       if (visible) kick();
     }, { threshold: 0.35 }).observe(root);
-    document.addEventListener("visibilitychange", () => { if (document.hidden && playing) pause(); else if (!document.hidden && visible && !userPaused && t < LEN) play(); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden && playing) pause(); else if (!document.hidden && visible && !userPaused && true) play(); });
     root.pauseFilm = () => { if (playing) pause(); };
-    root.resumeFilm = () => { if (!playing && !userPaused && visible && t < LEN) play(); };
+    root.resumeFilm = () => { if (!playing && !userPaused && visible && true) play(); };
     size(); setBtn(); frame(); kick();
   }
 
