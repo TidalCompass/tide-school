@@ -191,9 +191,8 @@ nav a:hover{border-color:var(--ink)}
 <section class="band" aria-labelledby="h-media">
   <div class="w">
     <div class="head"><h2 id="h-media">As featured by</h2></div>
-    <!-- Typeset names for now. Swap in official logo files once each outlet's permission or press-kit asset is in hand. -->
-    <div class="media" role="list">
-      <span role="listitem">BBC</span><span role="listitem">ITV</span>
+    <div class="media feat" role="list" style="margin-top:0">
+      <span class="mlogo" role="listitem"><img src="logos/media-bbc.png" width="840" height="240" alt="BBC"></span><span class="mlogo itv" role="listitem"><img src="logos/media-itv.png" width="639" height="320" alt="ITV"></span>
     </div>
     <h2 id="h-say" style="margin-top:clamp(44px,6vw,72px)">What schools say</h2>
     <p class="pct"><b>95%</b>of school staff rated Sea Sense excellent, and said it made pupils safer at the beach.</p>
@@ -462,31 +461,70 @@ form .btn{width:100%;margin-top:14px}
 </section>
 
 <style>
-.press .head{display:grid;gap:10px;max-width:46em}
-.prs{list-style:none;padding:0;margin:clamp(22px,3vw,32px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.pr{display:flex;flex-direction:column;gap:10px;height:100%;padding:20px;border-radius:18px;background:#fff;border:1.5px solid var(--line);color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.pr:hover{transform:translateY(-2px);box-shadow:0 10px 28px #0C285A1F}
-.pub{align-self:flex-start;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--swell);background:var(--ground);padding:5px 10px;border-radius:8px}
-.pr h3{font-size:19px;line-height:1.2;letter-spacing:-.01em}
-.pr p{font-size:15px;line-height:1.4;color:var(--ink2);flex:1}
-.pr .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink2)}
-.pr .meta{flex-wrap:wrap}.pr .meta b{white-space:nowrap;display:inline-flex;align-items:center;gap:2px;color:var(--accent)}
-.pr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4}
-@media (max-width:1000px){.prs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.prs{grid-template-columns:1fr;gap:10px}}
+.press .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+.press .head{display:grid;gap:12px;position:sticky;top:110px}
+.press .head .kick{font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.press .head ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px}
+.press .head li{display:flex;gap:10px;font-size:16px;color:var(--ink2)}
+.press .head li::before{content:"";flex:none;width:9px;height:9px;margin-top:8px;border-radius:50%;background:var(--accent)}
+.art{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #0C285A26;border:1.5px solid var(--line)}
+.art .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px;background:var(--swell);color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.art .bar span:last-child{color:var(--ground)}
+.art .in{padding:clamp(18px,3vw,32px)}
+.art .kicker{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--rip)}
+.art h3{margin-top:8px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,2.8vw,34px);line-height:1.15;letter-spacing:-.01em}
+.art .stand{margin-top:12px;font-size:17px;line-height:1.45;color:var(--ink2)}
+.art .by{margin-top:12px;font-size:13px;font-weight:600;color:var(--ink2)}
+.art figure{margin:18px calc(-1 * clamp(18px,3vw,32px))}
+.art figure img{display:block;width:100%;height:auto;aspect-ratio:883/600;object-fit:cover}
+.art figcaption{padding:8px clamp(18px,3vw,32px) 0;font-size:13px;color:var(--ink2)}
+.art .body p{font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.6;color:var(--ink);margin-top:12px}
+.art mark{background:#FFD70099;color:inherit;padding:0 .15em;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.feat{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.feat small{font-size:14px;font-weight:700;color:var(--ink2)}
+.mlogo{display:grid;place-items:center;height:64px;padding:0 18px;background:#fff;border-radius:14px;border:1.5px solid var(--line)}
+.mlogo img{display:block;height:34px;width:auto}
+.mlogo.itv img{height:40px}
+@media (max-width:900px){.press .w{grid-template-columns:1fr}.press .head{position:static}}
 </style>
 <section class="band mist press" aria-labelledby="h-press">
   <div class="w">
     <div class="head">
-      <h2 id="h-press">Sponsors in the news</h2>
-      <p class="sub">Every Sea Sense Day is a positive local story. Here is some of the recent coverage.</p>
+      <span class="kick">Your press release, ready-made</span>
+      <h2 id="h-press">We write the story. You get the headlines.</h2>
+      <p class="sub">After every Sea Sense Day we send a press release and photos to your local media, with your business at the heart of it.</p>
+      <ul>
+        <li>Written for you, approved by you</li>
+        <li>Photos from the day, cleared with the school</li>
+        <li>Sent to local papers, radio and TV</li>
+        <li>Yours to share on your own channels too</li>
+      </ul>
     </div>
-    <ul class="prs">
-      <li><a class="pr" href="https://www.communityad.co.uk/school-children-in-deal-receive-crucial-water-safety-education/" target="_blank" rel="noopener"><span class="pub">Community Ad</span><h3>School Children in Deal Receive Crucial Water Safety Education</h3><p>Warden House Primary School's Sea Sense Day, sponsored by Barratt Homes and David Wilson Homes.</p><span class="meta">November 2026<b>Read the article<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span></a></li>
-      <li><a class="pr" href="https://www.zinio.com/gb/publications/coast/26927" target="_blank" rel="noopener"><span class="pub">Coast magazine</span><h3>A lesson in sea safety</h3><p>National magazine feature introducing Sea Sense for Schools and the Tide School Method.</p><span class="meta">July 2026<b>Read the article<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span></a></li>
-      <li><a class="pr" href="https://www.thetraveler.org/uk-cruise-lines-anchor-new-ocean-safety-push-in-schools/" target="_blank" rel="noopener"><span class="pub">The Traveler</span><h3>UK Cruise Lines Anchor New Ocean Safety Push in Schools</h3><p>P&amp;O Cruises and Cunard bring Sea Sense to Southampton's schoolchildren.</p><span class="meta">June 2026<b>Read the article<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span></a></li>
-    
-      <li><a class="pr" href="https://theisleofthanetnews.com/2026/05/31/community-sea-cadets-yoakley-w2w-academy-fm-summer-ball-kran-places-for-people-red-rebel-and-martha-trust/" target="_blank" rel="noopener"><span class="pub">The Isle of Thanet News</span><h3>Places for People funds Sea Sense for Schools</h3><p>Places for People's funding brings Sea Sense to two primary schools near its Thanet developments.</p><span class="meta">May 2026<b>Read the article<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span></a></li></ul>
+    <div>
+      <article class="art" aria-label="Sample press release">
+        <div class="bar"><span>Sample press release</span><span>Your name here</span></div>
+        <div class="in">
+          <p class="kicker">Local news · Education</p>
+          <h3><mark>Your Company</mark> brings life-saving sea safety lessons to <mark>Seaside Primary</mark> pupils</h3>
+          <p class="stand">Children in <mark>your town</mark> have learned how tides, winds, waves and currents work, thanks to a free Sea Sense Day funded by <mark>Your Company</mark>.</p>
+          <p class="by">Press release · Tide School</p>
+          <figure>
+            <img src="workshop-photo.jpg" width="883" height="664" loading="lazy" alt="A Sea Sense coach and two pupils demonstrate how the tide moves around the coast, while classmates watch from the school hall floor">
+            <figcaption>Pupils act out how the tide travels around the coast at a Sea Sense workshop.</figcaption>
+          </figure>
+          <div class="body">
+            <p>A professional watersports coach spent the day at <mark>Seaside Primary</mark>, leading an assembly and hands-on workshops that taught every pupil how to read the sea and stay safe at the beach.</p>
+            <p>“We're proud to help children in <mark>your town</mark> enjoy the coast safely,” said <mark>Name</mark>, <mark>Role</mark> at <mark>Your Company</mark>. “This is knowledge that could one day save a life.”</p>
+            <p>Every family also received the Book of Tides and a free code for the 3D Beach Forecast app, carrying the learning home.</p>
+          </div>
+        </div>
+      </article>
+      <div class="feat">
+        <small>Sea Sense has been featured by</small>
+        <span class="mlogo"><img src="logos/media-bbc.png" width="840" height="240" alt="BBC"></span>
+        <span class="mlogo itv"><img src="logos/media-itv.png" width="639" height="320" alt="ITV"></span>
+      </div>
+    </div>
   </div>
 </section>
 
