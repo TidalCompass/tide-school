@@ -7,13 +7,18 @@
   const FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif';
 
   // ---------- script ----------
-  // captions only while there is no dialogue: over the Earth at the start, and once they are swimming at the end
+  // captions only while there is no dialogue (times are story time). "mid" ones sit centred in a yellow box.
   const CAPTIONS = [
     [0.6, 5.4, "Most of us are never taught how the sea works."],
     [5.8, 11.2, "So every year, people get into trouble at the coast."],
-    [62.8, 67.0, "Sea Sense coaches go into schools to teach tides, waves, winds and currents."],
-    [67.2, 72.2, "It's free for schools, funded by local sponsors who support their communities."]
+    [63.0, 67.4, "Sea Sense coaches go into schools to teach tides, waves, winds and currents.", "mid"],
+    [67.6, 72.6, "It's free for schools, funded by local sponsors who support their communities.", "mid"]
   ];
+  // the story was written with two long pauses for captions that are gone; real time skips them
+  const CUTS = [[26.2, 30.8, 0.4], [45.0, 51.3, 0.4]];   // [story from, story to, real seconds to cross]
+  function storyT(r) { let t = r; for (const [a, b, d] of CUTS) { if (t <= a) return t; if (t < a + d) return a + (t - a) / d * (b - a); t += (b - a) - d; } return t; }
+  function realT(t) { let off = 0; for (const [a, b, d] of CUTS) { if (t <= a) break; if (t < b) return a - off + (t - a) / (b - a) * d; off += (b - a) - d; } return t - off; }
+
   const LINES = [
     [13, 17, "dad", "Flat calm! Perfect for a paddle."],
     [17.4, 21, "girl", "Dad, wait! The wind's blowing off the beach."],
@@ -22,7 +27,7 @@
     [35.2, 40, "girl", "You've got no waterproof case for your phone, no VHF… and it's nearly sunset. No one would see us."],
     [40.2, 42.6, "dad", "Where did you learn all this?"],
     [42.8, 45, "girl", "At our Sea Sense Day!"],
-    [51.5, 56.6, "girl", "It's deadly for paddleboarding, but perfect for a swim, as long as we stay in our depth."],
+    [51.5, 56.6, "girl", "Offshore winds are deadly for paddleboarding, but perfect for a swim, as long as we stay in our depth."],
     [56.8, 60.4, "girl", "Let's go for a dip now, and paddle tomorrow when the wind's cross-shore."],
     [60.6, 62.4, "dad", "Deal!"]
   ];
@@ -200,9 +205,8 @@
   function drawWind(ctx, t, clock) {
     const a = ss(17.4, 18.6, t) * (1 - ss(66, 67.5, t));
     if (a <= 0) return;
-    const gusty = 1 + 0.6 * ss(30.8, 31.6, t) * (1 - ss(34.6, 35.4, t));
     for (const [lane, ph] of WIND_LANES) {
-      const d0 = ((clock * 0.085 * gusty + ph) % 1) * 0.9, len = 0.2, hw = 13, hh = 36, hl = 0.075;
+      const d0 = ((clock * 0.085 + ph) % 1) * 0.9, len = 0.2, hw = 13, hh = 36, hl = 0.075;
       const fade = a * Math.min(1, d0 * 8, (0.9 - d0) * 5);
       if (fade <= 0) continue;
       const pts = [[-hw, d0], [-hw, d0 + len - hl], [-hh, d0 + len - hl], [0, d0 + len], [hh, d0 + len - hl], [hw, d0 + len - hl], [hw, d0]].map(([u, d]) => gp(lane + u, d));
@@ -217,7 +221,7 @@
     // a few wind streaks skimming the water
     ctx.save(); ctx.lineCap = "round";
     for (let i = 0; i < 14; i++) {
-      const d = ((clock * 0.12 * gusty + i * 0.137) % 1) * 0.85 + 0.08, u = 80 + ((i * 397) % 1440);
+      const d = ((clock * 0.12 + i * 0.137) % 1) * 0.85 + 0.08, u = 80 + ((i * 397) % 1440);
       const [x1, y1] = gp(u, d), [x2, y2] = gp(u, d + 0.06);
       ctx.globalAlpha = a * 0.5 * Math.sin(Math.PI * ((d - 0.08) / 0.85)); ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.max(1, 3 * (1 - d));
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
@@ -340,7 +344,7 @@
     ctx.save(); ctx.globalAlpha = a; ctx.font = "700 " + Math.round(34 * ts) + "px " + FONT;
     const lines = wrapText(ctx, text, Math.min(1000, 520 * ts)), lh = 42 * ts;
     const w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 48 * ts, h = lines.length * lh + 30 * ts;
-    let x = side === "left" ? ax - w + 60 : ax - 60; x = clamp(x, 120, W - w - 120);
+    let x = side === "left" ? ax - w + 60 : ax - 60; x = clamp(x, 120, W - w - (ts > 1.3 ? 270 : 120));   // keep clear of the sound icon on phones
     const y = clamp(ay - h - 30, ts > 1.3 ? 56 : 160, H);
     rr(ctx, x, y, w, h, 24); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.navy; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(clamp(ax - 18, x + 20, x + w - 50), y + h - 2); ctx.lineTo(ax, Math.min(ay - 6, y + h + 34)); ctx.lineTo(clamp(ax + 16, x + 36, x + w - 20), y + h - 2); ctx.fillStyle = "#fff"; ctx.fill();
@@ -431,7 +435,7 @@
       }
     }
     return {
-      play(t) { if (!ac) init(); ac.resume(); this.clear(); const now = ac.currentTime; for (const g of GULLS) if (g > t) gull(now + g - t); },
+      play(r) { if (!ac) init(); ac.resume(); this.clear(); const now = ac.currentTime; for (const g of GULLS) { const gr = realT(g); if (gr > r) gull(now + gr - r); } },
       clear() { nodes.forEach(n => { try { n.stop(); } catch (e) {} }); nodes = []; },
       pause() { this.clear(); if (ac) ac.suspend(); },
       level(t) { if (!ac) return; const v = muted ? 0 : 0.38 * ss(11, 13, t) ; waves.gain.setTargetAtTime(v, ac.currentTime, 0.3); master.gain.setTargetAtTime(muted ? 0 : 0.9, ac.currentTime, 0.05); },
@@ -446,8 +450,8 @@
     const btnSound = root.querySelector(".f-sound");
     const logo = new Image(); logo.src = "logo.png";
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const snd = Sound(), cap = root.querySelector(".f-cap p");
-    let playing = false, t = still ? 16.2 : 0, t0 = 0, p0 = t, visible = true, raf = 0, ts = 1, lift = 0, sound = false, userPaused = still;
+    const snd = Sound(), cap = root.querySelector(".f-cap p"), mid = root.querySelector(".f-mid");
+    let playing = false, t = still ? realT(16.2) : 0, t0 = 0, p0 = t, visible = true, raf = 0, ts = 1, lift = 0, sound = false, userPaused = still;
     let capText = "";
     function fitCap() {   // never more than two lines
       cap.style.fontSize = ""; let fs = parseFloat(getComputedStyle(cap).fontSize), lh = fs * 1.3;
@@ -463,13 +467,17 @@
       const now = performance.now(), clock = (now - clockStart) / 1000;
       if (playing) {
         let nt = p0 + (now - t0) / 1000;
-        t = Math.min(LEN, nt);
-        if (t >= LEN) { setT(0); t = 0; if (sound) snd.play(0); }   // loops forever
+        t = Math.min(RLEN, nt);
+        if (t >= RLEN) { setT(0); t = 0; if (sound) snd.play(0); }   // loops forever
       }
-      draw(ctx, t, still && !playing ? 5 : clock, { logo, ts, lift });
-      snd.level(t);
-      const c = CAPTIONS.find(([a, b]) => t >= a && t < b), nt = c ? c[2] : "";
-      if (nt !== capText) { capText = nt; cap.classList.remove("on"); if (nt) { cap.textContent = nt; fitCap(); void cap.offsetWidth; cap.classList.add("on"); } }
+      const st = storyT(t);
+      draw(ctx, st, still && !playing ? 5 : clock, { logo, ts, lift });
+      snd.level(st);
+      const c = CAPTIONS.find(([a, b]) => st >= a && st < b), nt = c ? c[2] + (c[3] ? "|mid" : "") : "";
+      if (nt !== capText) {
+        capText = nt; cap.classList.remove("on"); mid.classList.remove("on");
+        if (nt) { const [txt, where] = nt.split("|"); if (where === "mid") { mid.textContent = txt; void mid.offsetWidth; mid.classList.add("on"); } else { cap.textContent = txt; fitCap(); void cap.offsetWidth; cap.classList.add("on"); } }
+      }
     }
     function loop() { raf = 0; if (!visible) return; frame(); if (playing) raf = requestAnimationFrame(loop); }
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
@@ -498,6 +506,7 @@
     size(); setBtn(); frame(); kick();
   }
 
-  window.TideFilm = { mount, draw, W, H, LEN };
+  const RLEN = realT(LEN);
+  window.TideFilm = { mount, draw, W, H, LEN, storyT, realT };
   document.querySelectorAll("[data-film]").forEach(mount);
 })();
