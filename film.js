@@ -2,19 +2,18 @@
 // Drawn on a canvas in the 3D Beach Forecast style. Captions are part of the picture.
 // Sound (waves and gulls) is made with Web Audio when the viewer presses play.
 (() => {
-  const W = 1600, H = 900, LEN = 69;
+  const W = 1600, H = 900, LEN = 75;
   const C = { navy: "#0C285A", ink: "#20243F", gold: "#FFD700", stream: "#9FE4FF", mist: "#E4F6FF", accent: "#12459C", rip: "#C0392B", sand: "#E9C686", sand2: "#D6AE68" };
   const FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif';
 
   // ---------- script ----------
+  // captions only while there is no dialogue: over the Earth at the start, and once they are swimming at the end
   const CAPTIONS = [
-    [0.6, 5.8, "Most of us are never taught how the sea works."],
-    [6.2, 11.2, "So every year, people get into trouble at the coast."],
-    [26.1, 31, "36,213 people needed help from RNLI lifeguards on UK beaches in 2025."],
-    [45.2, 48.1, "Sea Sense solves this."],
-    [48.2, 51.4, "Professional coaches go into schools to teach tides, waves, winds and currents."],
-    [62.5, 65.1, "And it's free for schools, funded by local sponsors"],
-    [65.2, 67.8, "who are committed to supporting their communities."]
+    [0.6, 4.2, "Most of us are never taught how the sea works."],
+    [4.4, 7.8, "So every year, people get into trouble at the coast."],
+    [8.0, 11.4, "36,213 people needed help from RNLI lifeguards on UK beaches in 2025."],
+    [62.8, 67.0, "Sea Sense coaches go into schools to teach tides, waves, winds and currents."],
+    [67.2, 72.2, "It's free for schools, funded by local sponsors who support their communities."]
   ];
   const LINES = [
     [13, 17, "dad", "Flat calm! Perfect for a paddle."],
@@ -382,7 +381,7 @@
 
   // the last second dissolves back into the opening shot, so the loop is seamless
   function drawEnd(ctx, t, clock) {
-    const a = ss(67.6, LEN, t); if (a <= 0) return;
+    const a = ss(LEN - 1.5, LEN, t); if (a <= 0) return;
     ctx.save(); ctx.globalAlpha = a; drawSpace(ctx, 0, clock); ctx.restore();
   }
 
