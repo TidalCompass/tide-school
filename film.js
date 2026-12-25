@@ -12,7 +12,8 @@
     [6.2, 11.2, "So every year, people get into trouble at the coast."],
     [26.1, 31, "36,213 people needed help from RNLI lifeguards on UK beaches in 2025."],
     [45.2, 51.3, "Sea Sense solves this. Professional watersports coaches go into schools and teach life-saving knowledge of tides, waves, winds and currents."],
-    [62.5, 67.8, "And it's free for schools, funded by local sponsors who are committed to supporting their communities."]
+    [62.5, 67.8, "And it's free for schools, funded by local sponsors who are committed to supporting their communities."],
+    [68.6, 75.5, "Sea Sense, by Tide School."]
   ];
   const LINES = [
     [13, 17, "dad", "Flat calm! Perfect for a paddle."],
@@ -115,12 +116,6 @@
       ctx.globalAlpha = m * (1 - pulse); ctx.strokeStyle = C.rip; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(p[0], p[1], 10 + pulse * 40, 0, 7); ctx.stroke();
       ctx.globalAlpha = m; ctx.fillStyle = C.rip; ctx.beginPath(); ctx.arc(p[0], p[1], 9, 0, 7); ctx.fill();
       ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.stroke();
-      const lab = ss(7.5, 8.5, t);
-      if (lab > 0) {
-        ctx.globalAlpha = lab; ctx.font = "800 46px " + FONT; ctx.fillStyle = "#fff"; ctx.textAlign = "left";
-        ctx.fillText("Deal, Kent", p[0] + 28, p[1] - 14);
-        ctx.font = "600 26px " + FONT; ctx.fillStyle = C.stream; ctx.fillText("51.22°N, 1.40°E", p[0] + 30, p[1] + 22);
-      }
       ctx.globalAlpha = 1;
     }
   }
@@ -210,13 +205,6 @@
       ctx.beginPath(); ctx.moveTo(-9, 34); ctx.lineTo(-9, -6); ctx.lineTo(-22, -6); ctx.lineTo(0, -34); ctx.lineTo(22, -6); ctx.lineTo(9, -6); ctx.lineTo(9, 34); ctx.closePath();
       ctx.fillStyle = C.gold; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.navy; ctx.stroke(); ctx.restore();
     }
-    // wind badge
-    ctx.save(); ctx.globalAlpha = a; ctx.translate(100, 34); rr(ctx, 36, 36, 330, 104, 20); ctx.fillStyle = "rgba(255,255,255,0.94)"; ctx.fill();
-    ctx.beginPath(); ctx.arc(92, 88, 34, 0, 7); ctx.fillStyle = C.mist; ctx.fill();
-    ctx.beginPath(); ctx.moveTo(92, 62); ctx.lineTo(106, 92); ctx.lineTo(92, 84); ctx.lineTo(78, 92); ctx.closePath(); ctx.fillStyle = C.navy; ctx.fill();
-    ctx.fillStyle = C.ink; ctx.font = "800 34px " + FONT; ctx.textAlign = "left"; ctx.fillText("W 15 mph", 142, 84);
-    ctx.fillStyle = C.rip; ctx.font = "800 24px " + FONT; ctx.fillText("OFFSHORE WIND", 142, 118);
-    ctx.restore();
   }
 
   function drawDrift(ctx, t) {
@@ -312,13 +300,11 @@
     ctx.save(); rr(ctx, x + 10, y + 10, w - 20, h - 20, 16); ctx.clip();
     ctx.fillStyle = "#F4EBDD"; ctx.fillRect(x, y, w, h);
     ctx.fillStyle = "#D7B47C"; ctx.fillRect(x, y + 210, w, h);
-    ctx.fillStyle = C.navy; ctx.fillRect(x + 140, y + 34, 250, 120); ctx.fillStyle = C.stream; ctx.font = "800 22px " + FONT; ctx.textAlign = "center";
-    ctx.fillText("TIDES · WINDS", x + 265, y + 84); ctx.fillText("WAVES · RIPS", x + 265, y + 116);
+    ctx.fillStyle = C.navy; ctx.fillRect(x + 140, y + 34, 250, 120);
+    ctx.strokeStyle = C.stream; ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.beginPath(); for (let k = 0; k <= 40; k++) { const px = x + 165 + k * 5, py = y + 96 + Math.sin(k / 40 * Math.PI * 3 + clock * 2) * 22; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke();
     person(ctx, x + 70, y + 290, 0.42, "dad", {});
     for (let i = 0; i < 8; i++) { const k = Math.max(0, Math.sin(clock * 3 - i * 0.7)); person(ctx, x + 150 + i * 46, y + 292 - k * 22, 0.36, "girl", { point: k > 0.6 }); }
     ctx.restore();
-    rr(ctx, x + 22, y + h - 52, 210, 40, 20); ctx.fillStyle = C.gold; ctx.fill();
-    ctx.fillStyle = C.navy; ctx.font = "800 22px " + FONT; ctx.textAlign = "center"; ctx.fillText("Sea Sense Day", x + 127, y + h - 25);
     ctx.restore();
   }
 
@@ -337,10 +323,7 @@
   function drawEnd(ctx, t, logo) {
     const a = ss(67.6, 68.8, t); if (a <= 0) return;
     ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.navy; ctx.fillRect(0, 0, W, H);
-    if (logo && logo.complete && logo.naturalWidth) { ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 300, 130, 0, 7); ctx.clip(); ctx.drawImage(logo, W / 2 - 130, 170, 260, 260); ctx.restore(); }
-    ctx.textAlign = "center"; ctx.fillStyle = C.gold; ctx.font = "900 84px " + FONT; ctx.fillText("Sea Sense", W / 2, 530);
-    ctx.fillStyle = "#fff"; ctx.font = "700 36px " + FONT; ctx.fillText("by Tide School", W / 2, 580);
-    ctx.fillStyle = C.stream; ctx.font = "600 30px " + FONT; ctx.fillText("Free for schools · Funded by local sponsors", W / 2, 640);
+    if (logo && logo.complete && logo.naturalWidth) { ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 420, 170, 0, 7); ctx.clip(); ctx.drawImage(logo, W / 2 - 170, 250, 340, 340); ctx.restore(); }
     ctx.restore();
   }
 
@@ -359,13 +342,11 @@
       ctx.fillStyle = "rgba(70,40,110," + (0.2 * sun) + ")"; ctx.fillRect(0, 0, W, H);
       ctx.restore();
       if (!opts.quiet) {
-        const chip = fadeIn(t, 12.6, 19.6, 0.5);
-        if (chip > 0 && t < 17.4) { ctx.save(); ctx.globalAlpha = chip; rr(ctx, 136, 70, 430, 64, 32); ctx.fillStyle = "rgba(255,255,255,0.94)"; ctx.fill(); ctx.fillStyle = C.ink; ctx.font = "800 28px " + FONT; ctx.textAlign = "center"; ctx.fillText("Deal beach · summer evening", 351, 112); ctx.restore(); }
         for (const [a, b, who, text] of LINES) { const k = fadeIn(t, a, b, 0.3); if (k > 0) bubble(ctx, text, pos[who][0], pos[who][1], who === "dad" ? "left" : "right", k, opts.ts); }
         drawInset(ctx, t, clock);
       }
     }
-    if (!opts.quiet) { drawCaption(ctx, t, opts.ts, opts.lift); drawEnd(ctx, t, opts.logo); }
+    drawEnd(ctx, t, opts.logo);
   }
 
   // ---------- sound: waves and gulls ----------
@@ -402,46 +383,15 @@
     };
   }
 
-  // ---------- voices: the device's own British voices, via speech synthesis ----------
-  function Voices() {
-    const sy = window.speechSynthesis;
-    let list = [], on = false;
-    const load = () => { list = sy ? sy.getVoices() : []; };
-    if (sy) { load(); sy.addEventListener?.("voiceschanged", load); }
-    const pick = names => {
-      const gb = list.filter(v => /en[-_]GB/i.test(v.lang));
-      for (const n of names) { const v = gb.find(v => v.name.includes(n)) || list.find(v => v.name.includes(n)); if (v) return v; }
-      return gb[0] || list.find(v => /^en/i.test(v.lang)) || null;
-    };
-    const GIRL = ["Martha", "Serena", "Stephanie", "Kate", "Libby", "Sonia", "Maisie", "Google UK English Female", "Hazel", "Female"];
-    const DAD = ["Daniel", "Arthur", "Oliver", "Ryan", "Google UK English Male", "George", "Thomas", "Male"];
-    return {
-      get ok() { return !!sy; },
-      set on(v) { on = v; if (!v) this.stop(); },
-      get on() { return on; },
-      unlock() { if (!sy) return; const u = new SpeechSynthesisUtterance(" "); u.volume = 0; sy.speak(u); load(); },
-      say(text, who, done) {
-        if (!sy || !on) return done && done();
-        const u = new SpeechSynthesisUtterance(text.replace("…", ","));
-        const girl = who === "girl";
-        u.voice = pick(girl ? GIRL : DAD); u.lang = "en-GB";
-        u.pitch = girl ? 1.55 : 0.85; u.rate = girl ? 1.08 : 0.98; u.volume = 1;
-        u.onend = u.onerror = () => done && done();
-        sy.speak(u);
-      },
-      stop() { if (sy) sy.cancel(); }
-    };
-  }
-
   // ---------- player: autoplays silently, sound and voices on request ----------
   function mount(root) {
     const cv = root.querySelector("canvas"), ctx = cv.getContext("2d");
     const end = root.querySelector(".f-end"), btnSound = root.querySelector(".f-sound"), btnPause = root.querySelector(".f-pause");
     const logo = new Image(); logo.src = "logo.png";
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const snd = Sound(), vo = Voices();
+    const snd = Sound(), cap = root.querySelector(".f-cap p");
     let playing = false, t = still ? 16.2 : 0, t0 = 0, p0 = t, visible = true, raf = 0, ts = 1, lift = 0, sound = false, userPaused = still;
-    let spoken = -1, talking = -1;
+    let capText = "";
     const clockStart = performance.now();
 
     function size() { const w = cv.clientWidth || 800; ts = clamp(1000 / w, 1, 2.0); lift = 95; const r = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(w * r); cv.height = Math.round(w * r * 9 / 16); ctx.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0); }
@@ -452,17 +402,16 @@
       const now = performance.now(), clock = (now - clockStart) / 1000;
       if (playing) {
         let nt = p0 + (now - t0) / 1000;
-        // hold the picture while a voice is still speaking its line
-        if (talking >= 0) { const hold = LINES[talking][1] - 0.35; if (nt > hold) { nt = hold; p0 = hold; t0 = now; } }
         t = Math.min(LEN, nt);
-        if (sound) LINES.forEach(([a, b, who, text], i) => { if (i > spoken && t >= a && t < b) { spoken = i; talking = i; const fin = () => { if (talking === i) talking = -1; }; vo.say(text, who, fin); setTimeout(fin, (b - a + 3.5) * 1000); } });
         if (t >= LEN) {
           if (sound) { playing = false; snd.pause(); setBtn(); }
-          else { setT(0); spoken = -1; }   // silent version loops
+          else setT(0);   // silent version loops
         }
       }
       draw(ctx, t, still && !playing ? 5 : clock, { logo, ts, lift });
       snd.level(t);
+      const c = CAPTIONS.find(([a, b]) => t >= a && t < b), nt = c ? c[2] : "";
+      if (nt !== capText) { capText = nt; cap.classList.remove("on"); if (nt) { cap.textContent = nt; void cap.offsetWidth; cap.classList.add("on"); } }
       end.hidden = t < 69;
     }
     function loop() { raf = 0; if (!visible) return; frame(); if (playing) raf = requestAnimationFrame(loop); }
@@ -471,22 +420,17 @@
       btnPause.setAttribute("aria-label", playing ? "Pause film" : "Play film"); btnPause.dataset.state = playing ? "playing" : "paused";
       btnSound.setAttribute("aria-pressed", sound); btnSound.querySelector("span").textContent = sound ? "Sound off" : "Sound on";
     }
-    function play() { if (t >= LEN) { setT(0); spoken = -1; } else setT(t); playing = true; if (sound) snd.play(t); setBtn(); kick(); }
-    function pause() { playing = false; snd.pause(); vo.stop(); talking = -1; setBtn(); frame(); }
+    function play() { if (t >= LEN) setT(0); else setT(t); playing = true; if (sound) snd.play(t); setBtn(); kick(); }
+    function pause() { playing = false; snd.pause(); setBtn(); frame(); }
 
     btnPause.addEventListener("click", () => { userPaused = playing; playing ? pause() : play(); });
     btnSound.addEventListener("click", () => {
       sound = !sound;
-      if (sound) {
-        vo.unlock(); vo.on = true;
-        // start the story from the beginning with sound, so the voices make sense
-        if (t > 12.5 && t < 69) { setT(12.4); }
-        spoken = LINES.findIndex(l => l[0] >= t) - 1; if (spoken < -1) spoken = LINES.length;
-        if (t >= LEN) { setT(0); spoken = -1; }
-        talking = -1; userPaused = false; play();
-      } else { vo.on = false; talking = -1; snd.pause(); setBtn(); }
+      if (sound) { userPaused = false; if (t >= LEN) setT(0); if (playing) snd.play(t); else play(); }
+      else snd.pause();
+      setBtn();
     });
-    root.querySelector(".f-again").addEventListener("click", () => { setT(0); spoken = -1; talking = -1; userPaused = false; play(); });
+    root.querySelector(".f-again").addEventListener("click", () => { setT(0); userPaused = false; play(); });
 
     new IntersectionObserver(es => {
       visible = es[0].isIntersecting;
