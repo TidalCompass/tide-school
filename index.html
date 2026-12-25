@@ -462,6 +462,36 @@ form .btn{width:100%;margin-top:14px}
 </section>
 
 <style>
+.press .head{display:grid;gap:10px;max-width:46em}
+.prs{list-style:none;padding:0;margin:clamp(22px,3vw,32px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pr{display:flex;flex-direction:column;gap:10px;height:100%;padding:20px;border-radius:18px;background:#fff;border:1.5px solid var(--line);color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.pr:hover{transform:translateY(-2px);box-shadow:0 10px 28px #0C285A1F}
+.pub{align-self:flex-start;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--swell);background:var(--ground);padding:5px 10px;border-radius:8px}
+.pr h3{font-size:19px;line-height:1.2;letter-spacing:-.01em}
+.pr p{font-size:15px;line-height:1.4;color:var(--ink2);flex:1}
+.pr .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink2)}
+.pr .meta{flex-wrap:wrap}.pr .meta b{white-space:nowrap;display:inline-flex;align-items:center;gap:2px;color:var(--accent)}
+.pr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4}
+@media (max-width:1000px){.prs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.prs{grid-template-columns:1fr;gap:10px}}
+</style>
+<section class="band mist press" aria-labelledby="h-press">
+  <div class="w">
+    <div class="head">
+      <h2 id="h-press">Sponsors in the news</h2>
+      <p class="sub">Every Sea Sense Day is a positive local story. Here is some of the recent coverage.</p>
+    </div>
+    <ul class="prs">
+      <li><a class="pr" href="https://www.communityad.co.uk/school-children-in-deal-receive-crucial-water-safety-education/" target="_blank" rel="noopener"><span class="pub">Community Ad</span><h3>School Children in Deal Receive Crucial Water Safety Education</h3><p>Warden House Primary School's Sea Sense Day, sponsored by Barratt Homes and David Wilson Homes.</p><span class="meta">November 2026<b>Read the article<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span></a></li>
+      <li><a class="pr" href="https://www.zinio.com/gb/publications/coast/26927" target="_blank" rel="noopener"><span class="pub">Coast magazine</span><h3>A lesson in sea safety</h3><p>National magazine feature introducing Sea Sense for Schools and the Tide School Method.</p><span class="meta">July 2026<b>Read the article<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span></a></li>
+      <li><a class="pr" href="https://www.thetraveler.org/uk-cruise-lines-anchor-new-ocean-safety-push-in-schools/" target="_blank" rel="noopener"><span class="pub">The Traveler</span><h3>UK Cruise Lines Anchor New Ocean Safety Push in Schools</h3><p>P&amp;O Cruises and Cunard bring Sea Sense to Southampton's schoolchildren.</p><span class="meta">June 2026<b>Read the article<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span></a></li>
+    
+      <li><a class="pr" href="https://theisleofthanetnews.com/2026/05/31/community-sea-cadets-yoakley-w2w-academy-fm-summer-ball-kran-places-for-people-red-rebel-and-martha-trust/" target="_blank" rel="noopener"><span class="pub">The Isle of Thanet News</span><h3>Places for People funds Sea Sense for Schools</h3><p>Places for People's funding brings Sea Sense to two primary schools near its Thanet developments.</p><span class="meta">May 2026<b>Read the article<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></b></span></a></li></ul>
+  </div>
+</section>
+
+
+<style>
 .reach .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
 .bar{display:flex;height:56px;border-radius:12px;overflow:hidden}
 .bar div{display:flex;align-items:center;padding:0 14px;font-weight:800;font-size:18px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
