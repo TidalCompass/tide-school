@@ -443,7 +443,7 @@
   // ---------- player: autoplays silently, sound and voices on request ----------
   function mount(root) {
     const cv = root.querySelector("canvas"), ctx = cv.getContext("2d");
-    const btnSound = root.querySelector(".f-sound"), btnPause = root.querySelector(".f-pause");
+    const btnSound = root.querySelector(".f-sound");
     const logo = new Image(); logo.src = "logo.png";
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const snd = Sound(), cap = root.querySelector(".f-cap p");
@@ -474,13 +474,11 @@
     function loop() { raf = 0; if (!visible) return; frame(); if (playing) raf = requestAnimationFrame(loop); }
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
     function setBtn() {
-      btnPause.setAttribute("aria-label", playing ? "Pause film" : "Play film"); btnPause.dataset.state = playing ? "playing" : "paused";
       btnSound.setAttribute("aria-pressed", sound); btnSound.setAttribute("aria-label", sound ? "Turn sound off" : "Turn sound on");
     }
     function play() { setT(t); playing = true; if (sound) snd.play(t); setBtn(); kick(); }
     function pause() { playing = false; snd.pause(); setBtn(); frame(); }
 
-    btnPause.addEventListener("click", () => { userPaused = playing; playing ? pause() : play(); });
     btnSound.addEventListener("click", () => {
       sound = !sound;
       if (sound) { userPaused = false; if (playing) snd.play(t); else play(); }
