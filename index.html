@@ -67,53 +67,46 @@ nav a:hover{border-color:var(--ink)}
 
 <style>
 .hero{background:var(--swell);color:#fff}
-.hero .w{display:grid;gap:clamp(24px,4vw,44px);padding-block:clamp(20px,3vw,40px) clamp(20px,3vw,36px)}
-.film{position:relative;border-radius:18px;overflow:hidden;background:#050E22;box-shadow:0 0 0 1px #FFFFFF1F}
-.film canvas{display:block;width:100%;aspect-ratio:16/9;max-width:100%;cursor:pointer}
-.f-start,.f-end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px}
-.f-start{background:linear-gradient(180deg,#0C285A00 40%,#0C285ACC)}
-.f-start button{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 26px 0 20px;border:0;border-radius:30px;background:var(--ground);color:var(--swell);font:inherit;font-size:clamp(17px,2vw,21px);font-weight:800;cursor:pointer;box-shadow:0 8px 30px #0006}
-.f-start button span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--swell)}
-.f-start button svg{width:16px;height:16px;fill:var(--ground);margin-left:3px}
-.f-start p{font-size:15px;font-weight:600;color:#fff;text-shadow:0 1px 6px #0009}
-.f-end{justify-content:flex-end;padding-bottom:clamp(14px,3.5vw,44px);pointer-events:none}
-.f-end>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;pointer-events:auto}
+.hero .w{display:grid;gap:clamp(24px,4vw,44px);padding-block:clamp(4px,1vw,12px) clamp(20px,3vw,36px)}
+.hero .w.filmw{max-width:none;padding:0}
+.film{position:relative;margin-inline:auto;width:min(100%,calc(86vh * 16 / 9));background:var(--swell);
+  -webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000),linear-gradient(180deg,#0000,#000 6%,#000 86%,#0000);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000),linear-gradient(180deg,#0000,#000 6%,#000 86%,#0000);mask-composite:intersect}
+@media (max-aspect-ratio:3/2){.film{-webkit-mask-image:linear-gradient(180deg,#0000,#000 5%,#000 88%,#0000);mask-image:linear-gradient(180deg,#0000,#000 5%,#000 88%,#0000)}}
+.film canvas{display:block;width:100%;aspect-ratio:16/9}
+.f-ctl{position:absolute;right:clamp(14px,6%,90px);top:clamp(10px,5%,48px);display:flex;gap:8px;z-index:2}
+.f-ctl button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#0C285ACC;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
+.f-ctl svg{width:18px;height:18px;fill:currentColor}
+.f-sound{background:var(--ground)!important;color:var(--swell)!important;box-shadow:0 6px 22px #0005}
+.f-sound[aria-pressed="true"]{background:#0C285ACC!important;color:#fff!important;box-shadow:none}
+.f-sound[aria-pressed="true"] .i-on,.f-sound:not([aria-pressed="true"]) .i-off{display:none}
+.f-pause{width:44px;padding:0!important;justify-content:center}
+.f-pause[data-state="playing"] .i-play,.f-pause:not([data-state="playing"]) .i-pause{display:none}
+.f-end{position:absolute;inset:auto 0 16% 0;display:flex;justify-content:center;z-index:2}
+.f-end>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .f-end .btn{min-height:46px;font-size:16px;padding:0 18px}
 .f-again{background:transparent;color:#fff;border:2px solid #fff}
-.f-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(0deg,#050E22CC,#050E2200);opacity:0;transition:opacity .25s}
-.film:hover .f-bar,.film:focus-within .f-bar,.f-bar:focus-within{opacity:1}
-@media (hover:none){.f-bar{opacity:1}}
-.f-bar button{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#FFFFFF26;color:#fff;cursor:pointer}
-.f-bar svg{width:18px;height:18px;fill:#fff}
-.f-play[data-state="playing"] .i-play,.f-play:not([data-state="playing"]) .i-pause{display:none}
-.f-mute[aria-pressed="true"] .i-on,.f-mute:not([aria-pressed="true"]) .i-off{display:none}
-.f-seek{flex:1;min-width:0;accent-color:var(--ground);height:28px}
-.f-time{flex:none;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:#fff}
 .hero .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .hero h1{font-size:clamp(36px,5.6vw,66px);line-height:1.02;letter-spacing:-.035em}
 .doors{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .where{margin-top:20px;font-size:15px;font-weight:600;color:var(--stream)}
 @media (max-width:820px){.hero .intro{grid-template-columns:1fr}}
-@media (max-width:560px){.hero .w{padding-left:0;padding-right:0}.film{border-radius:0;box-shadow:none}.hero .intro{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}}
+@media (max-width:560px){.f-ctl button{min-height:40px;font-size:14px;padding:0 13px}.f-pause{width:40px}.hero .intro{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}}
 </style>
 <section class="hero" aria-labelledby="h-home">
-  <div class="w">
+  <div class="w filmw">
     <div class="film" data-film role="region" aria-label="Film: Not today, Dad. A girl on Deal beach explains to her dad why an offshore wind makes it unsafe to paddleboard. Captions are shown in the film.">
       <canvas width="1600" height="900" aria-hidden="true"></canvas>
-      <div class="f-start">
-        <button type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>Watch the film</button>
-        <p>1:15 · captions on · sound on</p>
+      <div class="f-ctl">
+        <button type="button" class="f-sound" aria-pressed="false"><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9.4l1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z"/></svg><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 010 7l-1.4-1.4a3 3 0 000-4.2zM18.8 5.7a9 9 0 010 12.6l-1.4-1.4a7 7 0 000-9.8z"/></svg><span>Sound on</span></button>
+        <button type="button" class="f-pause" aria-label="Pause film" data-state="playing"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>
       </div>
       <div class="f-end" hidden>
         <div><a class="btn b-gold" href="#school">I'm a school</a><a class="btn b-gold" href="#sponsor">I'm a sponsor</a><button type="button" class="btn f-again">Watch again</button></div>
       </div>
-      <div class="f-bar" hidden>
-        <button type="button" class="f-play" aria-label="Pause" data-state="playing"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>
-        <input class="f-seek" type="range" min="0" max="75" step="0.1" value="0" aria-label="Film position">
-        <span class="f-time">0:00 / 1:15</span>
-        <button type="button" class="f-mute" aria-label="Mute" aria-pressed="false"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 010 7l-1.4-1.4a3 3 0 000-4.2zM18.8 5.7a9 9 0 010 12.6l-1.4-1.4a7 7 0 000-9.8z"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9.4l1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z"/></svg></button>
-      </div>
     </div>
+  </div>
+  <div class="w">
     <div class="intro">
       <h1 id="h-home">Life-saving knowledge of the sea, taught in schools.</h1>
       <div>
@@ -601,7 +594,7 @@ footer a{color:#fff}
     let page = anchor ? h.replace("-enquire", "") : h;
     if (!document.querySelector(`[data-page="${page}"]`)) page = "home";
     pages.forEach(p => p.classList.toggle("on", p.dataset.page === page));
-    if (page !== "home") document.querySelector("[data-film]")?.pauseFilm?.();
+    { const f = document.querySelector("[data-film]"); if (page !== "home") f?.pauseFilm?.(); else f?.resumeFilm?.(); }
     navs.forEach(n => n.dataset.nav === page ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current"));
     if (anchor) $(anchor)?.scrollIntoView(); else window.scrollTo(0, 0);
   };

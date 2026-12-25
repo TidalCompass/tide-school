@@ -211,7 +211,7 @@
       ctx.fillStyle = C.gold; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.navy; ctx.stroke(); ctx.restore();
     }
     // wind badge
-    ctx.save(); ctx.globalAlpha = a; rr(ctx, 36, 36, 330, 104, 20); ctx.fillStyle = "rgba(255,255,255,0.94)"; ctx.fill();
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(100, 34); rr(ctx, 36, 36, 330, 104, 20); ctx.fillStyle = "rgba(255,255,255,0.94)"; ctx.fill();
     ctx.beginPath(); ctx.arc(92, 88, 34, 0, 7); ctx.fillStyle = C.mist; ctx.fill();
     ctx.beginPath(); ctx.moveTo(92, 62); ctx.lineTo(106, 92); ctx.lineTo(92, 84); ctx.lineTo(78, 92); ctx.closePath(); ctx.fillStyle = C.navy; ctx.fill();
     ctx.fillStyle = C.ink; ctx.font = "800 34px " + FONT; ctx.textAlign = "left"; ctx.fillText("W 15 mph", 142, 84);
@@ -294,8 +294,8 @@
     ctx.save(); ctx.globalAlpha = a; ctx.font = "700 " + Math.round(34 * ts) + "px " + FONT;
     const lines = wrapText(ctx, text, Math.min(1000, 520 * ts)), lh = 42 * ts;
     const w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 48 * ts, h = lines.length * lh + 30 * ts;
-    let x = side === "left" ? ax - w + 60 : ax - 60; x = clamp(x, 30, W - w - 30);
-    const y = clamp(ay - h - 30, ts > 1.3 ? 20 : 160, H);
+    let x = side === "left" ? ax - w + 60 : ax - 60; x = clamp(x, 120, W - w - 120);
+    const y = clamp(ay - h - 30, ts > 1.3 ? 56 : 160, H);
     rr(ctx, x, y, w, h, 24); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.navy; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(clamp(ax - 18, x + 20, x + w - 50), y + h - 2); ctx.lineTo(ax, Math.min(ay - 6, y + h + 34)); ctx.lineTo(clamp(ax + 16, x + 36, x + w - 20), y + h - 2); ctx.fillStyle = "#fff"; ctx.fill();
     ctx.beginPath(); ctx.moveTo(clamp(ax - 18, x + 20, x + w - 50), y + h); ctx.lineTo(ax, Math.min(ay - 6, y + h + 34)); ctx.lineTo(clamp(ax + 16, x + 36, x + w - 20), y + h); ctx.stroke();
@@ -306,7 +306,7 @@
   function drawInset(ctx, t, clock) {
     const a = ss(44.4, 45.2, t) * (1 - ss(51.2, 52, t));
     if (a <= 0) return;
-    const x = lerp(1640, 1030, a), y = 170, w = 530, h = 320;
+    const x = lerp(1640, 950, a), y = 170, w = 530, h = 320;
     ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.4);
     rr(ctx, x, y, w, h, 22); ctx.fillStyle = "#fff"; ctx.fill();
     ctx.save(); rr(ctx, x + 10, y + 10, w - 20, h - 20, 16); ctx.clip();
@@ -360,7 +360,7 @@
       ctx.restore();
       if (!opts.quiet) {
         const chip = fadeIn(t, 12.6, 19.6, 0.5);
-        if (chip > 0 && t < 17.4) { ctx.save(); ctx.globalAlpha = chip; rr(ctx, W - 470, 40, 430, 64, 32); ctx.fillStyle = "rgba(255,255,255,0.94)"; ctx.fill(); ctx.fillStyle = C.ink; ctx.font = "800 28px " + FONT; ctx.textAlign = "center"; ctx.fillText("Deal beach · summer evening", W - 255, 82); ctx.restore(); }
+        if (chip > 0 && t < 17.4) { ctx.save(); ctx.globalAlpha = chip; rr(ctx, 136, 70, 430, 64, 32); ctx.fillStyle = "rgba(255,255,255,0.94)"; ctx.fill(); ctx.fillStyle = C.ink; ctx.font = "800 28px " + FONT; ctx.textAlign = "center"; ctx.fillText("Deal beach · summer evening", 351, 112); ctx.restore(); }
         for (const [a, b, who, text] of LINES) { const k = fadeIn(t, a, b, 0.3); if (k > 0) bubble(ctx, text, pos[who][0], pos[who][1], who === "dad" ? "left" : "right", k, opts.ts); }
         drawInset(ctx, t, clock);
       }
@@ -396,61 +396,108 @@
       play(t) { if (!ac) init(); ac.resume(); this.clear(); const now = ac.currentTime; for (const g of GULLS) if (g > t) gull(now + g - t); },
       clear() { nodes.forEach(n => { try { n.stop(); } catch (e) {} }); nodes = []; },
       pause() { this.clear(); if (ac) ac.suspend(); },
-      level(t) { if (!ac) return; const v = muted ? 0 : 0.5 * ss(11, 13, t) * (1 - ss(70, 75, t)); waves.gain.setTargetAtTime(v, ac.currentTime, 0.3); master.gain.setTargetAtTime(muted ? 0 : 0.9, ac.currentTime, 0.05); },
+      level(t) { if (!ac) return; const v = muted ? 0 : 0.38 * ss(11, 13, t) * (1 - ss(70, 75, t)); waves.gain.setTargetAtTime(v, ac.currentTime, 0.3); master.gain.setTargetAtTime(muted ? 0 : 0.9, ac.currentTime, 0.05); },
       mute(m) { muted = m; },
       get muted() { return muted; }
     };
   }
 
-  // ---------- player ----------
+  // ---------- voices: the device's own British voices, via speech synthesis ----------
+  function Voices() {
+    const sy = window.speechSynthesis;
+    let list = [], on = false;
+    const load = () => { list = sy ? sy.getVoices() : []; };
+    if (sy) { load(); sy.addEventListener?.("voiceschanged", load); }
+    const pick = names => {
+      const gb = list.filter(v => /en[-_]GB/i.test(v.lang));
+      for (const n of names) { const v = gb.find(v => v.name.includes(n)) || list.find(v => v.name.includes(n)); if (v) return v; }
+      return gb[0] || list.find(v => /^en/i.test(v.lang)) || null;
+    };
+    const GIRL = ["Martha", "Serena", "Stephanie", "Kate", "Libby", "Sonia", "Maisie", "Google UK English Female", "Hazel", "Female"];
+    const DAD = ["Daniel", "Arthur", "Oliver", "Ryan", "Google UK English Male", "George", "Thomas", "Male"];
+    return {
+      get ok() { return !!sy; },
+      set on(v) { on = v; if (!v) this.stop(); },
+      get on() { return on; },
+      unlock() { if (!sy) return; const u = new SpeechSynthesisUtterance(" "); u.volume = 0; sy.speak(u); load(); },
+      say(text, who, done) {
+        if (!sy || !on) return done && done();
+        const u = new SpeechSynthesisUtterance(text.replace("…", ","));
+        const girl = who === "girl";
+        u.voice = pick(girl ? GIRL : DAD); u.lang = "en-GB";
+        u.pitch = girl ? 1.55 : 0.85; u.rate = girl ? 1.08 : 0.98; u.volume = 1;
+        u.onend = u.onerror = () => done && done();
+        sy.speak(u);
+      },
+      stop() { if (sy) sy.cancel(); }
+    };
+  }
+
+  // ---------- player: autoplays silently, sound and voices on request ----------
   function mount(root) {
     const cv = root.querySelector("canvas"), ctx = cv.getContext("2d");
-    const start = root.querySelector(".f-start"), end = root.querySelector(".f-end"), bar = root.querySelector(".f-bar");
-    const btnPlay = root.querySelector(".f-play"), seek = root.querySelector(".f-seek"), time = root.querySelector(".f-time"), btnMute = root.querySelector(".f-mute");
+    const end = root.querySelector(".f-end"), btnSound = root.querySelector(".f-sound"), btnPause = root.querySelector(".f-pause");
     const logo = new Image(); logo.src = "logo.png";
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const snd = Sound();
-    let mode = "preview", playing = false, t = 0, t0 = 0, p0 = 0, visible = true, raf = 0, ts = 1, lift = 0;
+    const snd = Sound(), vo = Voices();
+    let playing = false, t = still ? 16.2 : 0, t0 = 0, p0 = t, visible = true, raf = 0, ts = 1, lift = 0, sound = false, userPaused = still;
+    let spoken = -1, talking = -1;
     const clockStart = performance.now();
 
-    function size() { const w = cv.clientWidth || 800; ts = clamp(1000 / w, 1, 2.0); lift = matchMedia("(hover: none)").matches ? 50 * ts : 0; const r = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(w * r); cv.height = Math.round(w * r * 9 / 16); ctx.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0); }
-    const ro = new ResizeObserver(() => { size(); frame(); }); ro.observe(cv);
-    const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+    function size() { const w = cv.clientWidth || 800; ts = clamp(1000 / w, 1, 2.0); lift = 95; const r = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(w * r); cv.height = Math.round(w * r * 9 / 16); ctx.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0); }
+    new ResizeObserver(() => { size(); frame(); }).observe(cv);
 
+    function setT(v) { t = v; p0 = v; t0 = performance.now(); }
     function frame() {
-      const clock = still && mode === "preview" ? 5 : (performance.now() - clockStart) / 1000;
-      if (mode === "preview") draw(ctx, 16.2, clock, { quiet: true });
-      else {
-        if (playing) t = Math.min(LEN, p0 + (performance.now() - t0) / 1000);
-        draw(ctx, t, clock, { logo, ts, lift });
-        snd.level(t);
-        seek.value = t; time.textContent = fmt(t) + " / " + fmt(LEN);
-        end.hidden = t < 69;
-        if (t >= LEN && playing) { playing = false; snd.pause(); btnPlay.setAttribute("aria-label", "Play"); btnPlay.dataset.state = "paused"; }
+      const now = performance.now(), clock = (now - clockStart) / 1000;
+      if (playing) {
+        let nt = p0 + (now - t0) / 1000;
+        // hold the picture while a voice is still speaking its line
+        if (talking >= 0) { const hold = LINES[talking][1] - 0.35; if (nt > hold) { nt = hold; p0 = hold; t0 = now; } }
+        t = Math.min(LEN, nt);
+        if (sound) LINES.forEach(([a, b, who, text], i) => { if (i > spoken && t >= a && t < b) { spoken = i; talking = i; const fin = () => { if (talking === i) talking = -1; }; vo.say(text, who, fin); setTimeout(fin, (b - a + 3.5) * 1000); } });
+        if (t >= LEN) {
+          if (sound) { playing = false; snd.pause(); setBtn(); }
+          else { setT(0); spoken = -1; }   // silent version loops
+        }
       }
+      draw(ctx, t, still && !playing ? 5 : clock, { logo, ts, lift });
+      snd.level(t);
+      end.hidden = t < 69;
     }
-    function loop() { raf = 0; if (!visible) return; frame(); if (mode === "preview" ? !still : playing) raf = requestAnimationFrame(loop); }
+    function loop() { raf = 0; if (!visible) return; frame(); if (playing) raf = requestAnimationFrame(loop); }
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-
-    function play(from) {
-      mode = "film"; start.hidden = true; bar.hidden = false;
-      if (from != null) t = from; if (t >= LEN) t = 0;
-      p0 = t; t0 = performance.now(); playing = true; snd.play(t);
-      btnPlay.setAttribute("aria-label", "Pause"); btnPlay.dataset.state = "playing"; kick();
+    function setBtn() {
+      btnPause.setAttribute("aria-label", playing ? "Pause film" : "Play film"); btnPause.dataset.state = playing ? "playing" : "paused";
+      btnSound.setAttribute("aria-pressed", sound); btnSound.querySelector("span").textContent = sound ? "Sound off" : "Sound on";
     }
-    function pause() { playing = false; snd.pause(); btnPlay.setAttribute("aria-label", "Play"); btnPlay.dataset.state = "paused"; frame(); }
+    function play() { if (t >= LEN) { setT(0); spoken = -1; } else setT(t); playing = true; if (sound) snd.play(t); setBtn(); kick(); }
+    function pause() { playing = false; snd.pause(); vo.stop(); talking = -1; setBtn(); frame(); }
 
-    start.querySelector("button").addEventListener("click", () => play(0));
-    btnPlay.addEventListener("click", () => playing ? pause() : play());
-    root.querySelector(".f-again").addEventListener("click", () => play(0));
-    seek.addEventListener("input", () => { t = +seek.value; if (playing) play(t); else frame(); });
-    btnMute.addEventListener("click", () => { snd.mute(!snd.muted); btnMute.setAttribute("aria-pressed", snd.muted); btnMute.setAttribute("aria-label", snd.muted ? "Unmute" : "Mute"); });
-    cv.addEventListener("click", () => { if (mode === "film") playing ? pause() : play(); });
+    btnPause.addEventListener("click", () => { userPaused = playing; playing ? pause() : play(); });
+    btnSound.addEventListener("click", () => {
+      sound = !sound;
+      if (sound) {
+        vo.unlock(); vo.on = true;
+        // start the story from the beginning with sound, so the voices make sense
+        if (t > 12.5 && t < 69) { setT(12.4); }
+        spoken = LINES.findIndex(l => l[0] >= t) - 1; if (spoken < -1) spoken = LINES.length;
+        if (t >= LEN) { setT(0); spoken = -1; }
+        talking = -1; userPaused = false; play();
+      } else { vo.on = false; talking = -1; snd.pause(); setBtn(); }
+    });
+    root.querySelector(".f-again").addEventListener("click", () => { setT(0); spoken = -1; talking = -1; userPaused = false; play(); });
 
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (!visible && playing) pause(); if (visible) kick(); }).observe(root);
-    document.addEventListener("visibilitychange", () => { if (document.hidden && playing) pause(); });
+    new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (!visible && playing) { pause(); }
+      else if (visible && !playing && !userPaused && t < LEN) play();
+      if (visible) kick();
+    }, { threshold: 0.35 }).observe(root);
+    document.addEventListener("visibilitychange", () => { if (document.hidden && playing) pause(); else if (!document.hidden && visible && !userPaused && t < LEN) play(); });
     root.pauseFilm = () => { if (playing) pause(); };
-    size(); frame(); kick();
+    root.resumeFilm = () => { if (!playing && !userPaused && visible && t < LEN) play(); };
+    size(); setBtn(); frame(); kick();
   }
 
   window.TideFilm = { mount, draw, W, H, LEN };
