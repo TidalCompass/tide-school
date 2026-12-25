@@ -126,7 +126,7 @@ nav a:hover{border-color:var(--ink)}
 <section class="band why" aria-labelledby="h-why" style="padding-top:clamp(28px,4vw,48px)">
   <div class="w">
     <div>
-      <h2 id="h-why">Most of us are never taught how the sea works.</h2>
+      <h2 id="h-why">The sea catches people out.</h2>
       <p class="fig" style="margin-top:18px">36,213</p>
       <p class="sub" style="margin-top:8px">people needed help from RNLI lifeguards on UK beaches in 2025.</p>
       <p class="turn">Education can help prevent this.</p>
@@ -142,7 +142,10 @@ nav a:hover{border-color:var(--ink)}
 
 
 <style>
-.how .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.photo{margin:6px 0 0}
+.photo img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:center 40%;border-radius:16px;aspect-ratio:4/3}
+.photo figcaption{margin-top:8px;font-size:14px;font-weight:600;color:var(--ink2)}
+.how .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
 .vid{display:block;width:100%;height:auto;max-width:100%;border-radius:16px;background:var(--swell)}
 .how .copy{display:grid;gap:14px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
@@ -159,6 +162,7 @@ nav a:hover{border-color:var(--ink)}
       <p>Sea Sense gives every child at a school the knowledge to read the sea and stay safe, and carries it home to their families.</p>
       <p>A professional local watersports coach comes in for a Sea Sense Day. The sessions are fun and practical, and take place in the school hall. It's all visual, so children learn through movement: the whole class becomes the tide.</p>
       <p><b>This is knowledge that stays for life.</b></p>
+      <figure class="photo"><img src="assembly.jpg" width="768" height="1024" loading="lazy" alt="Children sitting on a school hall floor, hands up, as a Sea Sense coach leads an assembly in front of a Sea Sense slide"><figcaption>Hands up at a Sea Sense assembly in Deal, Kent.</figcaption></figure>
     </div>
     <video class="vid" src="workshop.mp4" poster="workshop.jpg" width="900" height="720" muted loop playsinline preload="none" tabindex="0" aria-label="Animation of four demonstrations, with captions: the tide wave, the moon and bigger tides, onshore and offshore winds, and waves and rip currents. Tap to pause or play."></video>
   </div>
@@ -317,6 +321,7 @@ nav a:hover{border-color:var(--ink)}
     <div style="display:grid;gap:14px">
       <h2 id="h-morning">A typical Sea Sense morning</h2>
       <p class="sub">We agree the plan with you in advance and fit it to your year groups and numbers. Sea Sense works for ages 8 to 18. Special schools and alternative provision are very welcome.</p>
+      <figure class="photo"><img src="assembly.jpg" width="768" height="1024" loading="lazy" alt="Children sitting on a school hall floor, hands up, as a Sea Sense coach leads an assembly in front of a Sea Sense slide"><figcaption>A Sea Sense assembly at a primary school in Deal, Kent.</figcaption></figure>
     </div>
     <div class="plan">
       <div><small>First thing</small><p><b>All-school assembly</b>Pupils become a human tide, and everyone learns the core safety messages.</p></div>
@@ -499,7 +504,7 @@ form .btn{width:100%;margin-top:14px}
       <div class="tagprice"><b>£950</b><span>per school, per year</span><p>UK price. Outside the UK, the same in your local currency. Sponsor one school or a whole stretch of coast; multi-school and multi-year partnerships are welcome.</p></div>
     </div>
     <div style="display:grid;gap:18px">
-      <h3 style="font-size:24px">Why sponsors choose Sea Sense</h3>
+      <h3 style="font-size:24px">Simple for you</h3>
       <ul class="ticks" id="ticks"></ul>
       <p class="sub" style="font-size:17px">Every school we have offered Sea Sense to has taken it up. The only limit on how many children we reach is funding.</p>
     </div>
@@ -595,9 +600,7 @@ footer a{color:#fff}
 
   const TICKS = [
     ["Your community, your schools.", "You choose the area; we approach schools near your sites, staff or customers."],
-    ["Your name in every family's home.", "The Book of Tides carries your brand, personalised for each school."],
-    ["A story people share.", "Sponsored mornings regularly attract local press and social media coverage."],
-    ["Staff can take part.", "Your teams can join Sea Hero beach cleans alongside pupils."],
+    ["Beach cleans too.", "Your teams can join pupils on their Sea Hero beach cleans."],
     ["No admin for you.", "We handle booking, coaches, delivery, materials and reporting."]
   ];
   $("ticks").innerHTML = TICKS.map(([b, t]) => `<li>${arrow}<span><b>${b}</b> ${t}</span></li>`).join("");
