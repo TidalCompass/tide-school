@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.tide-school.org/sitemap.xml

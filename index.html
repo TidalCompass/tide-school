@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tide School · Sea Sense water safety for schools</title>
-<meta name="description" content="Sea Sense is Tide School's international water-safety programme. Professional local watersports coaches teach children how tides, winds, waves and currents work. Free for schools, funded by local sponsors.">
+<title>Sea Sense: free water safety for schools | Tide School</title>
+<meta name="description" content="Sea Sense teaches children how tides, winds, waves and rip currents work, led in school by local watersports coaches. Free for schools, funded by sponsors.">
+<link rel="canonical" href="https://www.tide-school.org/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#FFD700">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tide School"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Sea Sense: free water safety for schools | Tide School"><meta property="og:description" content="Sea Sense teaches children how tides, winds, waves and rip currents work, led in school by local watersports coaches. Free for schools, funded by sponsors.">
+<meta property="og:url" content="https://www.tide-school.org/"><meta property="og:image" content="https://www.tide-school.org/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sea Sense: water safety for schools, by Tide School">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.tide-school.org/#site","name":"Tide School","url":"https://www.tide-school.org/","inLanguage":"en-GB","publisher":{"@id":"https://www.tide-school.org/#org"}},{"@type":"EducationalOrganization","@id":"https://www.tide-school.org/#org","name":"Tide School","alternateName":["Tide School CIC","Sea Sense"],"url":"https://www.tide-school.org/","logo":"https://www.tide-school.org/apple-touch-icon.png","image":"https://www.tide-school.org/share.jpg","description":"Sea Sense teaches children how tides, winds, waves and rip currents work, led in school by local watersports coaches. Free for schools, funded by sponsors.","founder":{"@type":"Person","name":"William Thomson","honorificSuffix":"FRGS"},"areaServed":["GB","IE","AU","NZ"],"sameAs":["https://www.instagram.com/tide._school/"]},{"@type":"Service","@id":"https://www.tide-school.org/#sea-sense","name":"Sea Sense","serviceType":"Water-safety education for schools","description":"A Sea Sense Day in school: an all-school assembly, then hands-on workshops on tides, winds, waves and rip currents, led by a local watersports coach. Every family gets a free digital Book of Tides and the 3D Beach Forecast app, then Holiday Packs before each school holiday.","provider":{"@id":"https://www.tide-school.org/#org"},"audience":{"@type":"EducationalAudience","educationalRole":"student"},"areaServed":["GB","IE","AU","NZ"],"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP","description":"Free for schools, funded by local sponsors"}}]}</script>
 <meta name="claude:search" content="Website for Tide School's Sea Sense water-safety programme for schools, with a homepage and separate sections for schools and sponsors. Visitors read how the programme works, see teacher feedback, and register a school or ask about sponsoring. Gold-yellow and navy design with a lifebuoy logo, wave dividers and a workshop animation.">
 <style>
 /* Design system taken from the Tidal Compass 3D Beach Forecast app: gold ground, navy ink, swell-navy bands, stream-blue panels, system type. One deliberate light look in every theme. */
@@ -26,7 +35,6 @@ p{margin:0}a{color:inherit}
 [data-page]{display:none}[data-page].on{display:block}
 [hidden]{display:none!important}
 </style>
-<link rel="icon" type="image/png" href="logo.png">
 </head>
 <body>
 
@@ -670,6 +678,7 @@ footer a{color:#fff}
     let page = anchor ? h.replace("-enquire", "") : h;
     if (!document.querySelector(`[data-page="${page}"]`)) page = "home";
     pages.forEach(p => p.classList.toggle("on", p.dataset.page === page));
+    document.title = { school: "Sea Sense for schools: a free water-safety day | Tide School", sponsor: "Sponsor Sea Sense in your local schools | Tide School" }[page] ?? "Sea Sense: free water safety for schools | Tide School";
     navs.forEach(n => n.dataset.nav === page ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current"));
     const go = () => { if (anchor) $(anchor)?.scrollIntoView(); else window.scrollTo(0, 0); };
     go(); requestAnimationFrame(go);
