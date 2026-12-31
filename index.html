@@ -378,7 +378,7 @@ form .btn{width:100%;margin-top:14px}
       <h2 id="h-sform">Get booked in</h2>
       <p class="sub">Anyone can sign up a school, and it's free. We look for the funding, then a local coach comes in for the morning.</p>
       <p>Or email us:</p>
-      <div><span class="addr"><span>hello@tide-school.org</span><button class="cp" type="button" data-copy="hello@tide-school.org">Copy</button></span></div>
+      <div><span class="addr"><span>william@tidalcompass.com</span><button class="cp" type="button" data-copy="william@tidalcompass.com">Copy</button></span></div>
     </div>
     <form id="form-school" novalidate>
       <p class="lab" id="whoL">I'm a</p>
@@ -579,7 +579,7 @@ form .btn{width:100%;margin-top:14px}
       <h2 id="h-pform">Book a 15-minute call</h2>
       <p class="sub">Tell us where you'd like to make a difference, and we'll come back with schools and dates.</p>
       <p>Or email us:</p>
-      <div><span class="addr"><span>hello@tide-school.org</span><button class="cp" type="button" data-copy="hello@tide-school.org">Copy</button></span></div>
+      <div><span class="addr"><span>william@tidalcompass.com</span><button class="cp" type="button" data-copy="william@tidalcompass.com">Copy</button></span></div>
     </div>
     <form id="form-sponsor" novalidate>
       <div class="pair">
@@ -612,7 +612,7 @@ footer a{color:#fff}
 <footer>
   <div class="w">
     <div class="fb"><img src="logo.png" alt="" width="44" height="44"><p><b style="color:#fff">Tide School</b><br>Sea Sense is Tide School's international water-safety programme for schools.</p></div>
-    <div><h4>Contact</h4><p>hello@tide-school.org<br>For schools, sponsors and everything else</p></div>
+    <div><h4>Contact</h4><p>william@tidalcompass.com<br>For schools, sponsors and everything else</p></div>
     <div><h4>Follow</h4><p><a href="https://www.instagram.com/tide._school/" target="_blank" rel="noopener">Instagram @tide._school</a></p></div>
     <p class="legal">© 2026 Tide School CIC · www.tide-school.org</p>
   </div>
@@ -714,7 +714,7 @@ footer a{color:#fff}
   // On the real site (tide-school.org, or GitHub Pages while the domain is set up) school sign-ups go to the same
   // Google Form and private Sheet as the app's Sea Sense sign-up. Inside the preview nothing is sent.
   const LIVE = /(^|\.)tide-school\.org$|\.github\.io$/.test(location.hostname);
-  if (LIVE) $("note").textContent = "Our new website. The email addresses below are being set up and will work shortly.";
+  if (LIVE) $("note").parentElement.hidden = true;
   const SCHOOL_FORM = { form: "1FAIpQLSc92Khghe6Kb1l10ayXbYdWrfow1eHtu5Eke7_LZ06QBb2neQ", who: "entry.1281159529", school: "entry.1354822166", town: "entry.573168574", contact: "entry.1089680147", comments: "entry.1394405476" };
   const sendSchool = async a => {
     const body = new URLSearchParams();
@@ -749,7 +749,7 @@ footer a{color:#fff}
     if (!LIVE) { m.innerHTML = `<span class="done">Thank you, ${esc(v("p-name"))}. In this preview nothing has been sent; on the live site we'd reply within two working days to arrange a call.</span>`; return; }
     // No sponsor form backend yet: hand the visitor a ready-written email to send.
     const text = `Hello Tide School,\n\nI'd like to talk about sponsoring Sea Sense.\n\nOrganisation: ${v("p-org")}\nName: ${v("p-name")}\nEmail: ${v("p-email")}\nCountry: ${$("p-country").value}\nArea: ${v("p-area")}\nSchools: ${$("p-schools").value}\n\n${v("p-notes")}`;
-    m.innerHTML = `<span class="done"><b>Thank you, ${esc(v("p-name"))}.</b> Please send this to <b>hello@tide-school.org</b> and we'll reply within two working days to arrange a call.<br><a href="mailto:hello@tide-school.org?subject=${encodeURIComponent("Sponsoring Sea Sense")}&body=${encodeURIComponent(text)}">Open it in your email app</a></span>`;
+    m.innerHTML = `<span class="done"><b>Thank you, ${esc(v("p-name"))}.</b> Please send this to <b>william@tidalcompass.com</b> and we'll reply within two working days to arrange a call.<br><a href="mailto:william@tidalcompass.com?subject=${encodeURIComponent("Sponsoring Sea Sense")}&body=${encodeURIComponent(text)}">Open it in your email app</a></span>`;
   });
 }
 </script>
