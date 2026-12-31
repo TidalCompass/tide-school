@@ -123,14 +123,18 @@ nav a:hover{border-color:var(--ink)}
 .photo{margin:6px 0 0}
 .photo img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:center 40%;border-radius:16px;aspect-ratio:4/3}
 .photo figcaption{margin-top:8px;font-size:14px;font-weight:600;color:var(--ink2)}
-.how .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
+.how .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"copy copy" "photo vid" "cap .";gap:0 clamp(24px,4vw,48px);align-items:stretch}
+.how .top .copy{grid-area:copy;margin-bottom:clamp(24px,3vw,36px)}
+.hphoto{grid-area:photo;display:block;width:100%;height:0;min-height:100%;object-fit:cover;object-position:center 40%;border-radius:16px}
+.hcap{grid-area:cap;margin-top:8px;font-size:14px;font-weight:600;color:var(--ink2)}
+.how .top .vid{grid-area:vid;align-self:start}
 .vid{display:block;width:100%;height:auto;max-width:100%;border-radius:16px;background:var(--swell)}
 .how .copy{display:grid;gap:14px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
 .step{background:#FFFFFFB3;border:1.5px solid var(--line);border-radius:16px;padding:16px 16px 18px;display:grid;gap:6px;align-content:start}
 .step small{font-size:14px;font-weight:700;color:var(--accent)}
 .step p{font-size:15px;color:var(--ink2);line-height:1.4}
-@media (max-width:860px){.how .top{grid-template-columns:1fr}}
+@media (max-width:860px){.how .top{grid-template-columns:1fr;grid-template-areas:"copy" "photo" "cap" "vid"}.hphoto{height:auto;aspect-ratio:4/3}.how .top .vid{margin-top:24px}}
 @media (max-width:640px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="band mist how" aria-labelledby="h-how">
@@ -140,8 +144,9 @@ nav a:hover{border-color:var(--ink)}
       <p>Sea Sense gives every child at a school the knowledge to read the sea and stay safe, and carries it home to their families.</p>
       <p>A professional local watersports coach comes in for a Sea Sense Day. The sessions are fun and practical, and take place in the school hall. It's all visual, so children learn through movement: the whole class becomes the tide.</p>
       <p><b>This is knowledge that stays for life.</b></p>
-      <figure class="photo"><img src="assembly.jpg" width="768" height="1024" loading="lazy" alt="Children sitting on a school hall floor, hands up, as a Sea Sense coach leads an assembly in front of a Sea Sense slide"><figcaption>Hands up at a Sea Sense assembly in Deal, Kent.</figcaption></figure>
     </div>
+    <img class="hphoto" src="assembly.jpg" width="768" height="1024" loading="lazy" alt="Children sitting on a school hall floor, hands up, as a Sea Sense coach leads an assembly in front of a Sea Sense slide">
+    <p class="hcap">Hands up at a Sea Sense assembly in Deal, Kent.</p>
     <video class="vid" src="workshop.mp4" poster="workshop.jpg" width="900" height="720" muted loop playsinline preload="none" tabindex="0" aria-label="Animation of four demonstrations, with captions: the tide wave, the moon and bigger tides, onshore and offshore winds, and waves and rip currents. Tap to pause or play."></video>
   </div>
   <div class="w">
